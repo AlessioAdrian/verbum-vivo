@@ -212,7 +212,7 @@
       <div class="mb-6">
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Os 73 Livros da Bíblia Católica</h2>
         <p class="vv-muted text-sm sm:text-base max-w-3xl">
-          Explore o cânon católico completo: 46 livros do Antigo Testamento (incluindo os deuterocanônicos) e 27 livros do Novo Testamento. Clique em um livro para ver detalhes e ouvir o resumo.
+          Antigo e Novo Testamento separados para facilitar o estudo. Clique em qualquer livro para abrir o resumo didático, curiosidades históricas e significados em hebraico, aramaico e grego.
         </p>
       </div>
 
@@ -225,9 +225,9 @@
           <div>
             <label for="filter-testament" class="block text-xs font-semibold uppercase tracking-wider vv-muted mb-1">Testamento</label>
             <select id="filter-testament" class="w-full rounded-xl border vv-border bg-transparent px-3 py-2 text-sm">
-              <option value="todos">Todos (73 livros)</option>
-              <option value="AT">Antigo Testamento (46)</option>
-              <option value="NT">Novo Testamento (27)</option>
+              <option value="todos">Separados (AT 46 + NT 27)</option>
+              <option value="AT">Apenas Antigo Testamento (46)</option>
+              <option value="NT">Apenas Novo Testamento (27)</option>
             </select>
           </div>
           <div>
@@ -253,7 +253,8 @@
         <p id="books-count" class="text-xs vv-muted mt-3 font-medium">Exibindo 73 livros</p>
       </div>
 
-      <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      <!-- Contêiner separado por Testamento -->
+      <div id="books-sections" class="space-y-10"></div>
     </section>
 
     <!-- SEÇÃO 2: CONEXÕES -->
@@ -281,7 +282,7 @@
     <section id="tab-comecar" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Como Começar a Ler a Bíblia</h2>
-        <p class="vv-muted text-sm sm:text-base max-w-3xl">Guia inicial com <em>Lectio Divina</em> e plano de 7 dias.</p>
+        <p class="vv-muted text-sm sm:text-base max-w-3xl">Guia inicial com <em>Lectio Divina</em> e plano de leitura.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
@@ -401,46 +402,58 @@
   <script>
     const RICH_BOOK_DETAILS = {
       'Gênesis': {
-        summary: 'Primeiro livro da Bíblia e do Pentateuco. Narra a criação, a queda e os patriarcas Abraão, Isaac, Jacó e José.',
-        curiosities: 'Tendas de pelo de cabra e hospitalidade sagrada no deserto.',
-        terms: '<strong>Bereshit</strong> (hebraico): "No princípio".',
-        tip: 'Comece por Gn 1-3 e depois acompanhe Abraão a partir de Gn 12.'
+        summary: 'Primeiro livro da Bíblia e do Pentateuco. Narra a criação do universo e da humanidade por amor, a queda pelo pecado original e a história dos patriarcas: Abraão, Isaac, Jacó e José do Egito. É o alicerce da História da Salvação.',
+        curiosities: 'As tendas dos patriarcas eram feitas de pelo de cabra escuro, e a hospitalidade no deserto era uma lei sagrada: acolher um viajante significava salvar sua vida.',
+        terms: '<strong>Bereshit (בְּרֵאשִׁית)</strong> — Hebraico: "No princípio". <strong>Adam (אָדָם)</strong> — Hebraico: ligado a <em>adamah</em> ("terra vermelha/solo"), lembrando nossa origem terrena e dignidade divina.',
+        tip: 'Leia os capítulos 1 a 3 observando como Deus traz ordem ao caos e, depois, acompanhe a fé confiante de Abraão a partir do capítulo 12.'
       },
       'Êxodo': {
-        summary: 'Libertação do Egito, travessia do Mar Vermelho, Aliança no Sinai e os Dez Mandamentos.',
-        curiosities: 'O maná diário ensinava confiança contínua na providência.',
-        terms: '<strong>Pesach</strong> (hebraico): "Passagem / Páscoa".',
-        tip: 'Relacione Êx 12 com a Última Ceia nos Evangelhos.'
+        summary: 'Relata a libertação do povo de Israel da escravidão no Egito sob a liderança de Moisés, a travessia do Mar Vermelho, a Aliança no Monte Sinai e a entrega dos Dez Mandamentos.',
+        curiosities: 'O maná coletado no deserto estragava se guardado de um dia para o outro, exceto na véspera do sábado, ensinando o povo a confiar diariamente na providência de Deus.',
+        terms: '<strong>Shemot (שְׁמוֹת)</strong> — Hebraico: "Nomes". <strong>Pesach (פֶּסַח)</strong> — Hebraico: "Páscoa / Passagem".',
+        tip: 'Compare o capítulo 12 (Cordeiro Pascal) com a Última Ceia de Jesus nos Evangelhos.'
       },
       'Tobias': {
-        summary: 'Livro deuterocanônico sobre providência divina, oração, caridade e família.',
-        curiosities: 'Viagens antigas exigiam guias confiáveis e proteção.',
-        terms: '<strong>Refa’el</strong> (hebraico): "Deus cura".',
-        tip: 'Observe a atuação discreta da providência nos detalhes.'
+        summary: 'Livro deuterocanônico encantador sobre a família de Tobit e seu filho Tobias no exílio em Nínive. Com a ajuda discreta do Arcanjo Rafael, Tobias vence provações, casa-se com Sara e cura a cegueira do pai.',
+        curiosities: 'As viagens antigas eram feitas a pé por rotas comerciais empoeiradas e perigosas; por isso, um guia confiável e um cão de companhia faziam toda a diferença.',
+        terms: '<strong>Toviyah (טוֹבִיָּה)</strong> — Hebraico: "O Senhor é bom". <strong>Refa’el (רָפָאֵל)</strong> — Hebraico: "Deus cura".',
+        tip: 'Observe como Deus age silenciosamente na oração familiar e na caridade.'
       },
       'Salmos': {
-        summary: '150 hinos de louvor, súplica e confiança, núcleo da oração bíblica.',
-        curiosities: 'Cantados no Templo com harpas, liras e címbalos.',
-        terms: '<strong>Tehillim</strong> (hebraico): "Louvores".',
+        summary: 'Coletânea de 150 hinos, louvores, súplicas, lamentações e agradecimentos compostos ao longo de séculos, muitos ligados ao Rei Davi. É o coração litúrgico da oração bíblica.',
+        curiosities: 'Os salmos eram cantados no Templo de Jerusalém com harpas, liras, flautas e címbalos.',
+        terms: '<strong>Tehillim (תְּהִלִּים)</strong> — Hebraico: "Louvores". <strong>Selah</strong> — indicação musical provável de pausa.',
         tip: 'Reze um Salmo por dia (ex.: 23, 51 ou 91).'
       },
       'Provérbios': {
-        summary: 'Sabedoria prática para vida justa, família e prudência.',
-        curiosities: 'Transmitida oralmente por anciãos e pais.',
-        terms: '<strong>Chokmah</strong> (hebraico): "Sabedoria prática".',
-        tip: 'Leia um capítulo por dia conforme o calendário.'
+        summary: 'Máximas e conselhos práticos sobre sabedoria, justiça, prudência, família e honestidade.',
+        curiosities: 'No Oriente Próximo antigo, a sabedoria era passada de pais para filhos e nas portas das cidades.',
+        terms: '<strong>Chokmah (חָכְמָה)</strong> — Hebraico: "Sabedoria prática".',
+        tip: 'Leia um capítulo por dia conforme o dia do mês.'
       },
       'Sabedoria': {
-        summary: 'Deuterocanônico em grego sobre sabedoria divina e imortalidade da alma.',
-        curiosities: 'Escrito no ambiente helenístico de Alexandria.',
-        terms: '<strong>Sophia</strong> (grego): sabedoria criadora.',
-        tip: 'Destaque para Sb 3,1-9.'
+        summary: 'Livro deuterocanônico escrito em grego em Alexandria. Exalta a sabedoria divina que governa o mundo e afirma com clareza a imortalidade da alma.',
+        curiosities: 'Alexandria reunia uma grande comunidade judaica de língua grega em diálogo com a cultura clássica.',
+        terms: '<strong>Sophia (Σοφία)</strong> — Grego: sabedoria criadora associada ao Verbo de Deus.',
+        tip: 'Destaque para Sabedoria 3,1-9.'
       },
       'Isaías': {
-        summary: 'Profecias sobre justiça, exílio, Emanuel e o Servo Sofredor.',
-        curiosities: 'Os rolos de Qumran preservam quase todo o livro.',
-        terms: '<strong>Immanu’El</strong> (hebraico): "Deus conosco".',
-        tip: 'Compare Is 7,14 e Is 53 com os Evangelhos.'
+        summary: 'Um dos maiores profetas da Bíblia. Anuncia justiça, consola no exílio e traz profecias luminosas sobre o Emanuel e o Servo Sofredor.',
+        curiosities: 'Os rolos de Qumran preservam quase todo o livro com notável fidelidade.',
+        terms: '<strong>Immanu’El (עִמָּנוּאֵל)</strong> — Hebraico: "Deus conosco".',
+        tip: 'Compare Isaías 7,14 e 53 com os Evangelhos.'
+      },
+      'Lucas': {
+        summary: 'Evangelho da misericórdia, da oração e da atenção aos pobres e marginalizados, com relatos únicos da infância de Jesus e parábolas como o Bom Samaritano e o Filho Pródigo.',
+        curiosities: 'Lucas escreve em grego literário refinado e conecta a história de Jesus à história universal do Império Romano.',
+        terms: '<strong>Euangelion (Εὐαγγέλιον)</strong> — Grego: "Boa Notícia". <strong>Kyrios (Κύριος)</strong> — Grego: "Senhor".',
+        tip: 'Ótimo ponto de partida para quem lê o Novo Testamento pela primeira vez.'
+      },
+      'João': {
+        summary: 'Evangelho teológico que apresenta Jesus como o Verbo eterno encarnado, revelando sua identidade por meio de sinais, discursos e da entrega na cruz.',
+        curiosities: 'A estrutura em sete sinais e sete declarações "Eu sou" ajuda o leitor a contemplar quem é Cristo.',
+        terms: '<strong>Logos (Λόγος)</strong> — Grego: "Verbo / Palavra criadora". <strong>Amen, amen</strong> — Aramaico/Hebraico: dupla confirmação solene.',
+        tip: 'Leia o Prólogo (Jo 1,1-18) e o capítulo 6 (Pão da Vida).'
       }
     };
 
@@ -566,49 +579,132 @@
       modal.classList.remove('flex');
     };
 
-    // Livros
-    const booksGrid = document.getElementById('books-grid');
+    // Livros (separados por AT e NT + modal estruturado)
+    const booksSections = document.getElementById('books-sections');
     const booksCount = document.getElementById('books-count');
     const searchInput = document.getElementById('book-search');
     const testamentSelect = document.getElementById('filter-testament');
     const categorySelect = document.getElementById('filter-category');
 
+    const getBookDetail = (name, test, cat) => {
+      if (RICH_BOOK_DETAILS[name]) return RICH_BOOK_DETAILS[name];
+      const testLabel = test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento';
+      return {
+        summary: `Livro de ${cat} do ${testLabel} na tradição da Bíblia Católica (${name}), integrando o testemunho da Aliança e da História da Salvação.`,
+        curiosities: test === 'AT'
+          ? 'No mundo antigo do Oriente Próximo, a memória oral, os pactos e a vida comunitária sustentavam a identidade do povo.'
+          : 'No século I, as comunidades cristãs copiavam e circulavam os textos em rolos e códices durante as assembleias litúrgicas.',
+        terms: test === 'AT'
+          ? '<strong>Torah / Tanakh</strong> — Tradição hebraica (e grego da Septuaginta para os deuterocanônicos).'
+          : '<strong>Koiné (Κοινή)</strong> — Grego comum do Mediterrâneo usado na pregação apostólica.',
+        tip: 'Leia um trecho curto em oração usando a Lectio Divina e relacione com o mistério de Cristo.'
+      };
+    };
+
+    const renderBooksGroup = (title, subtitle, items, accentBorder) => {
+      if (!items.length) return '';
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-2 pb-2 border-b-2 ${accentBorder}">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold">${title}</h3>
+              <p class="text-xs sm:text-sm vv-muted">${subtitle}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/20 text-gold-dark dark:text-gold">${items.length} ${items.length === 1 ? 'livro' : 'livros'}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            ${items.map(([name, test, cat]) => `
+              <button type="button" data-book="${name}" data-test="${test}" data-cat="${cat}" class="book-card vv-card vv-card-hover rounded-2xl p-4 text-left">
+                <div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold mb-1">${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}</div>
+                <div class="font-serif text-lg font-bold">${name}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    };
+
     const renderBooks = () => {
       const q = searchInput.value.trim().toLowerCase();
       const t = testamentSelect.value;
       const c = categorySelect.value;
+
       const filtered = BOOKS_BASE.filter(([name, test, cat]) =>
         (!q || name.toLowerCase().includes(q)) &&
         (t === 'todos' || test === t) &&
         (c === 'todas' || cat === c)
       );
-      booksCount.textContent = `Exibindo ${filtered.length} de 73 livros`;
-      booksGrid.innerHTML = filtered.map(([name, test, cat]) => `
-        <button type="button" data-book="${name}" class="book-card vv-card vv-card-hover rounded-2xl p-4 text-left">
-          <div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold mb-1">${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}</div>
-          <div class="font-serif text-lg font-bold">${name}</div>
-        </button>
-      `).join('');
+
+      const atBooks = filtered.filter(([, test]) => test === 'AT');
+      const ntBooks = filtered.filter(([, test]) => test === 'NT');
+
+      booksCount.textContent = `Exibindo ${filtered.length} de 73 livros (AT: ${atBooks.length} • NT: ${ntBooks.length})`;
+
+      if (!filtered.length) {
+        booksSections.innerHTML = `<div class="vv-card rounded-2xl p-6 text-center vv-muted">Nenhum livro encontrado com esses filtros.</div>`;
+        return;
+      }
+
+      const sectionsHtml = [];
+      if (t === 'todos' || t === 'AT') {
+        sectionsHtml.push(renderBooksGroup(
+          'Antigo Testamento',
+          'Pentateuco, Históricos (incluindo deuterocanônicos), Sapienciais e Proféticos.',
+          atBooks,
+          'border-gold'
+        ));
+      }
+      if (t === 'todos' || t === 'NT') {
+        sectionsHtml.push(renderBooksGroup(
+          'Novo Testamento',
+          'Evangelhos, Atos dos Apóstolos, Cartas Apostólicas e Apocalipse.',
+          ntBooks,
+          'border-navy dark:border-gold-light'
+        ));
+      }
+
+      booksSections.innerHTML = sectionsHtml.join('');
 
       document.querySelectorAll('.book-card').forEach((btn) => {
         btn.onclick = () => {
           const name = btn.dataset.book;
-          const d = RICH_BOOK_DETAILS[name] || {
-            summary: `Livro bíblico da tradição católica (${name}).`,
-            curiosities: 'Inserido no contexto histórico do povo de Deus.',
-            terms: 'Consulte o dicionário de hebraico e aramaico para termos-chave.',
-            tip: 'Leia em oração com a Lectio Divina.'
-          };
-          openModal('Livro Bíblico', name, `
-            <p>${d.summary}</p>
-            <p><strong>Curiosidade histórica:</strong> ${d.curiosities}</p>
-            <p><strong>Línguas originais:</strong> ${d.terms}</p>
-            <p><strong>Dica de leitura:</strong> ${d.tip}</p>
-            <button type="button" onclick="(${speakText.toString()})('${name}. ${d.summary.replace(/'/g, '')}')" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold">🔊 Ouvir resumo</button>
+          const test = btn.dataset.test;
+          const cat = btn.dataset.cat;
+          const d = getBookDetail(name, test, cat);
+          const badge = `${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}`;
+
+          openModal(badge, name, `
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
+                <h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Resumo Didático</h4>
+                <p>${d.summary}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
+                <h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Curiosidades da Vida naquela Época</h4>
+                <p>${d.curiosities}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
+                <h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Significados em Hebraico / Aramaico / Grego</h4>
+                <p>${d.terms}</p>
+              </div>
+              <div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5">
+                <h4 class="font-serif text-base font-bold mb-1">Dica de Leitura</h4>
+                <p class="vv-muted">${d.tip}</p>
+              </div>
+              <button type="button" id="btn-modal-tts" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light transition">
+                🔊 Ouvir resumo didático
+              </button>
+            </div>
           `);
+
+          const btnTts = document.getElementById('btn-modal-tts');
+          if (btnTts) {
+            btnTts.onclick = () => speakText(`${name}. Resumo didático: ${d.summary} Curiosidades: ${d.curiosities}`);
+          }
         };
       });
     };
+
     searchInput.oninput = renderBooks;
     testamentSelect.onchange = renderBooks;
     categorySelect.onchange = renderBooks;
