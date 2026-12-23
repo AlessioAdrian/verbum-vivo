@@ -95,6 +95,12 @@
     .vv-border {
       border-color: var(--border-soft);
     }
+    button, a, select {
+      touch-action: manipulation;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
     button:focus-visible,
     a:focus-visible,
     input:focus-visible,
@@ -133,26 +139,28 @@
 <body class="min-h-screen flex flex-col">
   <!-- Barra de Acessibilidade Persistente -->
   <div role="region" aria-label="Controles de Acessibilidade" class="sticky top-0 z-50 vv-nav text-white border-b border-gold/40 shadow-md">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex items-center gap-1.5" role="group" aria-label="Tamanho da fonte">
         <span class="hidden sm:inline text-gold-light font-medium mr-1">Fonte:</span>
-        <button id="btn-font-dec" type="button" aria-label="Diminuir tamanho da fonte" class="px-2.5 py-1 rounded bg-white/10 hover:bg-gold hover:text-navy font-semibold transition">A-</button>
-        <button id="btn-font-reset" type="button" aria-label="Restaurar tamanho padrão da fonte" class="px-2.5 py-1 rounded bg-white/10 hover:bg-gold hover:text-navy font-semibold transition">A</button>
-        <button id="btn-font-inc" type="button" aria-label="Aumentar tamanho da fonte" class="px-2.5 py-1 rounded bg-white/10 hover:bg-gold hover:text-navy font-semibold transition">A+</button>
+        <button id="btn-font-dec" type="button" aria-label="Diminuir tamanho da fonte" class="min-h-[40px] min-w-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-gold hover:text-navy font-semibold transition flex items-center justify-center">A-</button>
+        <button id="btn-font-reset" type="button" aria-label="Restaurar tamanho padrão da fonte" class="min-h-[40px] min-w-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-gold hover:text-navy font-semibold transition flex items-center justify-center">A</button>
+        <button id="btn-font-inc" type="button" aria-label="Aumentar tamanho da fonte" class="min-h-[40px] min-w-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-gold hover:text-navy font-semibold transition flex items-center justify-center">A+</button>
       </div>
-      <div class="flex items-center gap-1.5" role="group" aria-label="Modo de contraste">
-        <button id="btn-theme-light" type="button" aria-pressed="true" class="px-2.5 py-1 rounded bg-gold text-navy font-semibold transition">Claro</button>
-        <button id="btn-theme-dark" type="button" aria-pressed="false" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition">Escuro</button>
-        <button id="btn-theme-contrast" type="button" aria-pressed="false" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition">Alto Contraste</button>
+      <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Modo de contraste">
+        <button id="btn-theme-light" type="button" aria-pressed="true" class="min-h-[40px] px-3 py-2 rounded-lg bg-gold text-navy font-semibold transition">Claro</button>
+        <button id="btn-theme-dark" type="button" aria-pressed="false" class="min-h-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">Escuro</button>
+        <button id="btn-theme-contrast" type="button" aria-pressed="false" class="min-h-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">Alto Contraste</button>
       </div>
-      <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Leitura em voz alta">
-        <button id="btn-tts-play" type="button" aria-label="Ouvir seção atual ou texto selecionado" class="px-2.5 py-1 rounded bg-gold text-navy font-semibold hover:bg-gold-light transition flex items-center gap-1">
-          <span aria-hidden="true">🔊</span> <span class="hidden md:inline">Ouvir</span>
-        </button>
-        <button id="btn-tts-pause" type="button" aria-label="Pausar ou retomar leitura" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 transition">⏸</button>
-        <button id="btn-tts-stop" type="button" aria-label="Parar leitura em voz alta" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 transition">⏹</button>
+      <div class="flex items-center gap-1.5 flex-wrap w-full sm:w-auto justify-between sm:justify-end" role="group" aria-label="Leitura em voz alta">
+        <div class="flex items-center gap-1.5">
+          <button id="btn-tts-play" type="button" aria-label="Ouvir seção atual ou texto selecionado" class="min-h-[40px] px-3.5 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-light transition flex items-center gap-1.5">
+            <span aria-hidden="true">🔊</span> <span>Ouvir</span>
+          </button>
+          <button id="btn-tts-pause" type="button" aria-label="Pausar ou retomar leitura" class="min-h-[40px] min-w-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition flex items-center justify-center">⏸</button>
+          <button id="btn-tts-stop" type="button" aria-label="Parar leitura em voz alta" class="min-h-[40px] min-w-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition flex items-center justify-center">⏹</button>
+        </div>
         <label for="tts-rate" class="sr-only">Velocidade da leitura</label>
-        <select id="tts-rate" class="bg-white/10 text-white rounded px-1.5 py-1 text-xs border border-white/20">
+        <select id="tts-rate" class="min-h-[40px] bg-white/10 text-white rounded-lg px-2.5 py-1.5 text-xs sm:text-sm border border-white/20">
           <option value="0.8" class="text-navy">0.8x</option>
           <option value="1" selected class="text-navy">1.0x</option>
           <option value="1.25" class="text-navy">1.25x</option>
@@ -181,16 +189,16 @@
         "Lâmpada para os meus pés é a tua palavra e luz para o meu caminho." — Salmo 119,105
       </p>
     </div>
-    <nav aria-label="Seções principais" class="max-w-7xl mx-auto mt-5 overflow-x-auto no-scrollbar">
-      <div role="tablist" class="flex items-center gap-1.5 sm:gap-2 min-w-max pb-1">
-        <button role="tab" data-tab="livros" aria-selected="true" class="tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-gold text-navy transition">📚 73 Livros</button>
-        <button role="tab" data-tab="conexoes" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">🔗 Antigo ↔ Novo</button>
-        <button role="tab" data-tab="parabolas" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">🌾 Parábolas</button>
-        <button role="tab" data-tab="comecar" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">🧭 Como Começar</button>
-        <button role="tab" data-tab="genealogias" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">🌿 Genealogias</button>
-        <button role="tab" data-tab="dicionario" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">✡ Hebraico & Aramaico</button>
-        <button role="tab" data-tab="museu" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">🏺 Museu de Jesus</button>
-        <button role="tab" data-tab="teologo" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">✨ Pergunte ao Teólogo</button>
+    <nav aria-label="Seções principais" class="max-w-7xl mx-auto mt-5 overflow-x-auto no-scrollbar pb-1">
+      <div role="tablist" class="flex items-center gap-2 min-w-max">
+        <button role="tab" data-tab="livros" aria-selected="true" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-gold text-navy transition whitespace-nowrap">📚 73 Livros</button>
+        <button role="tab" data-tab="conexoes" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">🔗 Antigo ↔ Novo</button>
+        <button role="tab" data-tab="parabolas" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">🌾 Parábolas</button>
+        <button role="tab" data-tab="comecar" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">🧭 Como Começar</button>
+        <button role="tab" data-tab="genealogias" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">🌿 Genealogias</button>
+        <button role="tab" data-tab="dicionario" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">✡ Hebraico & Aramaico</button>
+        <button role="tab" data-tab="museu" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">🏺 Museu de Jesus</button>
+        <button role="tab" data-tab="teologo" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">✨ Pergunte ao Teólogo</button>
       </div>
     </nav>
   </header>
@@ -207,11 +215,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label for="book-search" class="block text-xs font-semibold uppercase tracking-wider vv-muted mb-1">Buscar livro</label>
-            <input id="book-search" type="search" placeholder="Ex.: Gênesis, Tobias, João..." class="w-full rounded-xl border vv-border bg-transparent px-3 py-2 text-sm" />
+            <input id="book-search" type="search" placeholder="Ex.: Gênesis, Tobias, João..." class="w-full min-h-[44px] rounded-xl border vv-border bg-transparent px-3.5 py-2.5 text-base sm:text-sm" />
           </div>
           <div>
             <label for="filter-testament" class="block text-xs font-semibold uppercase tracking-wider vv-muted mb-1">Testamento</label>
-            <select id="filter-testament" class="w-full rounded-xl border vv-border bg-transparent px-3 py-2 text-sm">
+            <select id="filter-testament" class="w-full min-h-[44px] rounded-xl border vv-border bg-transparent px-3.5 py-2.5 text-base sm:text-sm">
               <option value="todos">Separados (AT 46 + NT 27)</option>
               <option value="AT">Apenas Antigo Testamento (46)</option>
               <option value="NT">Apenas Novo Testamento (27)</option>
@@ -219,7 +227,7 @@
           </div>
           <div>
             <label for="filter-category" class="block text-xs font-semibold uppercase tracking-wider vv-muted mb-1">Categoria</label>
-            <select id="filter-category" class="w-full rounded-xl border vv-border bg-transparent px-3 py-2 text-sm">
+            <select id="filter-category" class="w-full min-h-[44px] rounded-xl border vv-border bg-transparent px-3.5 py-2.5 text-base sm:text-sm">
               <option value="todas">Todas as categorias</option>
               <option value="Pentateuco">Pentateuco</option>
               <option value="Históricos">Históricos</option>
@@ -232,7 +240,7 @@
             </select>
           </div>
           <div class="flex items-end">
-            <button id="btn-reset-filters" type="button" class="w-full py-2 px-4 rounded-xl border border-gold text-gold-dark dark:text-gold font-semibold text-sm hover:bg-gold hover:text-navy transition">
+            <button id="btn-reset-filters" type="button" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl border border-gold text-gold-dark dark:text-gold font-semibold text-sm hover:bg-gold hover:text-navy transition">
               Limpar filtros
             </button>
           </div>
@@ -258,7 +266,7 @@
         <p class="vv-muted text-sm sm:text-base max-w-3xl">Clique em uma parábola para ver contexto histórico, significado teológico e exemplos práticos da vida diária.</p>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div id="parables-list" class="space-y-3"></div>
+        <div id="parables-list" class="space-y-2.5"></div>
         <div id="parable-detail" class="lg:col-span-2 vv-card rounded-2xl p-6 shadow-sm"></div>
       </div>
     </section>
@@ -340,7 +348,7 @@
         </p>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div id="dictionary-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2"></div>
+        <div id="dictionary-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2.5"></div>
         <div id="dictionary-detail" class="lg:col-span-2 vv-card rounded-2xl p-6 shadow-sm"></div>
       </div>
     </section>
@@ -365,28 +373,28 @@
       <div class="vv-card rounded-2xl p-5 sm:p-6 shadow-sm max-w-4xl">
         <p class="text-xs font-semibold uppercase tracking-wider vv-muted mb-2">Perguntas sugeridas:</p>
         <div class="flex flex-wrap gap-2 mb-5">
-          <button type="button" class="quick-q px-3 py-1.5 rounded-full text-xs border border-gold/60 hover:bg-gold hover:text-navy transition">Por que a Bíblia Católica tem 73 livros?</button>
-          <button type="button" class="quick-q px-3 py-1.5 rounded-full text-xs border border-gold/60 hover:bg-gold hover:text-navy transition">O que significa o Anjo Rafael em Tobias?</button>
-          <button type="button" class="quick-q px-3 py-1.5 rounded-full text-xs border border-gold/60 hover:bg-gold hover:text-navy transition">Qual a diferença entre parábola e alegoria?</button>
-          <button type="button" class="quick-q px-3 py-1.5 rounded-full text-xs border border-gold/60 hover:bg-gold hover:text-navy transition">Por que Jesus usava a palavra "Abba"?</button>
+          <button type="button" class="quick-q min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/60 hover:bg-gold hover:text-navy transition text-left">Por que a Bíblia Católica tem 73 livros?</button>
+          <button type="button" class="quick-q min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/60 hover:bg-gold hover:text-navy transition text-left">O que significa o Anjo Rafael em Tobias?</button>
+          <button type="button" class="quick-q min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/60 hover:bg-gold hover:text-navy transition text-left">Qual a diferença entre parábola e alegoria?</button>
+          <button type="button" class="quick-q min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm border border-gold/60 hover:bg-gold hover:text-navy transition text-left">Por que Jesus usava a palavra "Abba"?</button>
         </div>
         <form id="theologian-form" class="space-y-3">
           <label for="theologian-input" class="sr-only">Digite sua pergunta bíblica ou teológica</label>
-          <textarea id="theologian-input" rows="3" placeholder="Ex.: Como explicar o livro do Apocalipse de forma simples e católica?" class="w-full rounded-xl border vv-border bg-transparent p-3.5 text-sm resize-none"></textarea>
-          <div class="flex items-center justify-between gap-3 flex-wrap">
+          <textarea id="theologian-input" rows="3" placeholder="Ex.: Como explicar o livro do Apocalipse de forma simples e católica?" class="w-full rounded-xl border vv-border bg-transparent p-3.5 text-base sm:text-sm resize-none"></textarea>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <span id="theologian-status" role="status" aria-live="polite" class="text-xs vv-muted">Respostas orientadas pela Sagrada Escritura e Catecismo da Igreja Católica.</span>
-            <button id="btn-ask-theologian" type="submit" class="px-5 py-2.5 rounded-xl bg-navy text-white hover:bg-navy-light font-semibold text-sm transition flex items-center gap-2">
+            <button id="btn-ask-theologian" type="submit" class="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-navy text-white hover:bg-navy-light font-semibold text-sm transition flex items-center justify-center gap-2">
               <span>Enviar pergunta</span>
             </button>
           </div>
         </form>
         <div id="theologian-response-container" class="hidden mt-6 pt-5 border-t vv-border">
-          <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <div>
               <h3 class="font-serif text-lg font-bold text-gold-dark dark:text-gold">Resposta Teológica</h3>
               <span id="theologian-source" class="text-xs vv-muted"></span>
             </div>
-            <button id="btn-listen-answer" type="button" class="text-xs px-3 py-1 rounded-lg border border-gold hover:bg-gold hover:text-navy transition">🔊 Ouvir resposta</button>
+            <button id="btn-listen-answer" type="button" class="w-full sm:w-auto min-h-[42px] text-xs sm:text-sm px-4 py-2 rounded-xl border border-gold hover:bg-gold hover:text-navy font-medium transition">🔊 Ouvir resposta</button>
           </div>
           <div id="theologian-response" class="text-sm leading-relaxed space-y-3"></div>
         </div>
@@ -398,14 +406,14 @@
     <p>Desenvolvido com acessibilidade, carinho e fidelidade às Escrituras e à Tradição Católica. By Aléssio Adrian Chiuratto</p>
   </footer>
   <!-- Modal -->
-  <div id="vv-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+  <div id="vv-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-sm">
     <div class="vv-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border-2 border-gold/50">
       <div class="sticky top-0 vv-nav text-white px-5 py-4 flex items-start justify-between gap-4 border-b border-gold/30">
         <div>
           <span id="modal-badge" class="inline-block text-[11px] uppercase tracking-wider font-bold text-gold-light mb-1"></span>
           <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold"></h3>
         </div>
-        <button id="modal-close" type="button" aria-label="Fechar janela" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold hover:text-navy font-bold text-lg transition shrink-0">✕</button>
+        <button id="modal-close" type="button" aria-label="Fechar janela" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-gold hover:text-navy font-bold text-lg transition shrink-0 flex items-center justify-center">✕</button>
       </div>
       <div id="modal-body" class="p-5 sm:p-6 space-y-5 text-sm leading-relaxed"></div>
     </div>
@@ -857,8 +865,8 @@
         const active = id === activeId;
         el.setAttribute('aria-pressed', String(active));
         el.className = active
-          ? 'px-2.5 py-1 rounded bg-gold text-navy font-semibold transition'
-          : 'px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition';
+          ? 'min-h-[40px] px-3 py-2 rounded-lg bg-gold text-navy font-semibold transition'
+          : 'min-h-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition';
       });
     };
     document.getElementById('btn-theme-light').onclick = () => setTheme('', 'btn-theme-light');
@@ -889,12 +897,13 @@
       tab.onclick = () => {
         tabs.forEach((t) => {
           t.setAttribute('aria-selected', 'false');
-          t.className = 'tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition';
+          t.className = 'tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap';
         });
         tab.setAttribute('aria-selected', 'true');
-        tab.className = 'tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-gold text-navy transition';
+        tab.className = 'tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-gold text-navy transition whitespace-nowrap';
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
         document.getElementById('tab-' + tab.dataset.tab).classList.remove('hidden');
+        tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       };
     });
     // Modal
@@ -956,11 +965,11 @@
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/20 text-gold-dark dark:text-gold">${items.length} ${items.length === 1 ? 'livro' : 'livros'}</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
             ${items.map(([name, test, cat]) => {
               const preview = getBookDetail(name, test, cat).context;
               return `
-                <button type="button" data-book="${name}" data-test="${test}" data-cat="${cat}" class="book-card vv-card vv-card-hover rounded-2xl p-4 text-left flex flex-col gap-1.5">
+                <button type="button" data-book="${name}" data-test="${test}" data-cat="${cat}" class="book-card vv-card vv-card-hover rounded-2xl p-4 sm:p-4 min-h-[88px] text-left flex flex-col gap-1.5 w-full">
                   <div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold">${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}</div>
                   <div class="font-serif text-lg font-bold">${name}</div>
                   <p class="text-xs vv-muted line-clamp-2 leading-snug">${preview}</p>
@@ -1035,7 +1044,7 @@
                 <h4 class="font-serif text-base font-bold mb-1">Dica de Leitura</h4>
                 <p class="vv-muted">${d.tip}</p>
               </div>
-              <button type="button" id="btn-modal-tts" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light transition">
+              <button type="button" id="btn-modal-tts" class="w-full sm:w-auto min-h-[46px] px-5 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition">
                 🔊 Ouvir contexto e resumo didático
               </button>
             </div>
@@ -1075,12 +1084,12 @@
     const renderParable = (i) => {
       const p = PARABLES[i];
       parableDetail.innerHTML = `
-        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
           <div>
             <span class="text-xs font-bold uppercase text-gold-dark dark:text-gold">${p.ref}</span>
             <h3 class="font-serif text-2xl font-bold mt-1">${p.title}</h3>
           </div>
-          <button type="button" id="btn-parable-tts" class="text-xs px-3 py-1.5 rounded-lg border border-gold hover:bg-gold hover:text-navy transition">🔊 Ouvir parábola</button>
+          <button type="button" id="btn-parable-tts" class="w-full sm:w-auto min-h-[42px] text-xs sm:text-sm px-4 py-2 rounded-xl border border-gold hover:bg-gold hover:text-navy font-medium transition">🔊 Ouvir parábola</button>
         </div>
         <div class="space-y-4 text-sm leading-relaxed">
           <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
@@ -1101,8 +1110,8 @@
         speakText(`${p.title}. Contexto: ${p.context} Significado: ${p.meaning} ${p.example}`);
     };
     parablesList.innerHTML = PARABLES.map((p, i) => `
-      <button type="button" data-p="${i}" class="w-full vv-card vv-card-hover rounded-xl p-4 text-left">
-        <div class="font-semibold text-sm">${p.title}</div>
+      <button type="button" data-p="${i}" class="w-full min-h-[52px] vv-card vv-card-hover rounded-xl p-4 text-left">
+        <div class="font-semibold text-sm sm:text-base">${p.title}</div>
         <div class="text-xs vv-muted mt-0.5">${p.ref}</div>
       </button>
     `).join('');
@@ -1145,7 +1154,7 @@
       `;
     };
     dictList.innerHTML = DICTIONARY.map((d, i) => `
-      <button type="button" data-d="${i}" class="vv-card vv-card-hover rounded-xl px-4 py-3 text-left">
+      <button type="button" data-d="${i}" class="min-h-[52px] vv-card vv-card-hover rounded-xl px-4 py-3 text-left w-full">
         <div class="font-semibold text-sm">${d.word}</div>
         <div class="text-[11px] vv-muted">${d.lang}</div>
       </button>
@@ -1155,7 +1164,7 @@
     // Museu em 3D (SVG)
     const museumGrid = document.getElementById('museum-grid');
     museumGrid.innerHTML = MUSEUM.map((m, idx) => `
-      <button type="button" data-m="${idx}" class="museum-item vv-card vv-card-hover rounded-2xl overflow-hidden text-left flex flex-col">
+      <button type="button" data-m="${idx}" class="museum-item vv-card vv-card-hover rounded-2xl overflow-hidden text-left flex flex-col w-full">
         <div class="museum-3d-stage h-36 flex items-center justify-center border-b vv-border">${m.svg}</div>
         <div class="p-4 flex-1">
           <div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold mb-1">${m.passages}</div>
