@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verbum Vivo — Bíblia Católica Interativa</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --text: #1f2421;
+      --muted: #5a625d;
+      --primary: #5b2c2c;
+      --accent: #9c6b27;
+      --border: #ddd5c7;
+      --font-scale: 1;
+    }
+
+    body.theme-dark {
+      --bg: #141716;
+      --surface: #1e2321;
+      --text: #f1efe9;
+      --muted: #b4b9b4;
+      --primary: #c98a7c;
+      --accent: #e0b164;
+      --border: #343b38;
+    }
+
+    body.theme-hc {
+      --bg: #000000;
+      --surface: #000000;
+      --text: #ffffff;
+      --muted: #ffff00;
+      --primary: #00ffff;
+      --accent: #ffff00;
+      --border: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+    }
+
+    nav.tabs button[aria-selected="true"] {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    main {
+      padding: 1.25rem;
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .panel.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: left;
+      background: var(--bg);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .resposta-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      white-space: pre-wrap;
+    }
+
+    .badge-ok { color: #1a7f37; font-weight: 700; font-size: 0.85rem; }
+    .badge-warn { color: #9a6700; font-weight: 700; font-size: 0.85rem; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div>
+          <h1>Verbum Vivo</h1>
+          <small style="color: var(--muted);">Bíblia Católica Interativa • 73 livros + IA via Vercel</small>
+        </div>
+        <div class="controls" aria-label="Acessibilidade">
+          <button type="button" id="font-dec" aria-label="Diminuir fonte">A-</button>
+          <button type="button" id="font-reset" aria-label="Tamanho padrão da fonte">A</button>
+          <button type="button" id="font-inc" aria-label="Aumentar fonte">A+</button>
+          <button type="button" data-theme="">Claro</button>
+          <button type="button" data-theme="theme-dark">Escuro</button>
+          <button type="button" data-theme="theme-hc">Alto Contraste</button>
+          <button type="button" id="btn-ler">Ouvir aba</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Seções do aplicativo">
+        <button role="tab" aria-selected="true" data-tab="livros">Livros</button>
+        <button role="tab" aria-selected="false" data-tab="lexico">Hebraico &amp; Aramaico</button>
+        <button role="tab" aria-selected="false" data-tab="guia">Como Começar</button>
+        <button role="tab" aria-selected="false" data-tab="teologo">Pergunte ao Teólogo</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="tab-livros" class="panel active" role="tabpanel">
+      <h2>Seleção de Livros (Destaques)</h2>
+      <p>Clique em um livro para ler e ouvir o resumo didático com contexto histórico.</p>
+      <div class="grid" id="lista-livros"></div>
+      <div id="detalhe-livro" class="resposta-box" style="display:none;"></div>
+    </section>
+
+    <section id="tab-lexico" class="panel" role="tabpanel">
+      <h2>Hebraico &amp; Aramaico</h2>
+      <div class="grid" id="lista-lexico"></div>
+    </section>
+
+    <section id="tab-guia" class="panel" role="tabpanel">
+      <h2>Como Começar a Ler a Bíblia Católica</h2>
+      <p>1. Comece pelo Evangelho de Lucas ou Marcos para conhecer Jesus.<br />
+         2. Acompanhe com Salmos para oração diária.<br />
+         3. Pratique a <strong>Lectio Divina</strong>: Leitura, Meditação, Oração e Contemplação.</p>
+    </section>
+
+    <section id="tab-teologo" class="panel" role="tabpanel">
+      <h2>Pergunte ao Teólogo</h2>
+      <form id="form-teologo" novalidate>
+        <div class="field">
+          <label for="pergunta-teologo">Sua dúvida bíblica ou teológica</label>
+          <textarea id="pergunta-teologo" rows="3" placeholder="Ex.: Por que a Bíblia Católica tem 73 livros?" required></textarea>
+        </div>
+        <div class="field">
+          <label for="contexto-teologo">Contexto opcional</label>
+          <input id="contexto-teologo" type="text" placeholder="Ex.: Antigo Testamento / Deuterocanônicos" />
+        </div>
+        <button type="submit" class="primary" id="btn-enviar-teologo">Consultar Teólogo</button>
+      </form>
+      <div id="status-teologo" role="status" aria-live="polite" style="margin-top:0.75rem;"></div>
+      <div id="resposta-teologo" class="resposta-box" aria-live="polite" style="display:none;"></div>
+    </section>
+  </main>
+
+  <script>
+    const LIVROS = [
+      { nome: "Gênesis", resumo: "Origens da criação, alianças com Noé e Abraão. Termo hebraico: Bereshit ('No princípio')." },
+      { nome: "Êxodo", resumo: "Libertação do Egito, Aliança no Sinai e os Dez Mandamentos. Hebraico: Shemot ('Nomes')." },
+      { nome: "Tobias", resumo: "Deuterocanônico sobre providência divina, oração, esmola e fidelidade familiar." },
+      { nome: "Lucas", resumo: "Evangelho da misericórdia, infância de Jesus e parábolas como o Filho Pródigo e o Bom Samaritano." },
+      { nome: "João", resumo: "Evangelho teológico do Verbo encarnado ('Logos') e dos sinais de Cristo." }
+    ];
+
+    const LEXICO = [
+      { termo: "Abba (Aramaico)", signif: "Expressão filial íntima de 'Pai', usada por Jesus em Getsêmani e Paulo em Rm 8,15." },
+      { termo: "Shalom (Hebraico)", signif: "Plenitude, integridade e paz relacional com Deus e o próximo." },
+      { termo: "Emanuel (Hebraico)", signif: "'Deus conosco' (Is 7,14; Mt 1,23)." }
+    ];
+
+    // Acessibilidade
+    let scale = 1;
+    const setScale = (v) => {
+      scale = Math.min(1.4, Math.max(0.85, Number(v.toFixed(2))));
+      document.documentElement.style.setProperty("--font-scale", scale);
+    };
+    document.getElementById("font-inc").onclick = () => setScale(scale + 0.1);
+    document.getElementById("font-dec").onclick = () => setScale(scale - 0.1);
+    document.getElementById("font-reset").onclick = () => setScale(1);
+
+    document.querySelectorAll("[data-theme]").forEach((btn) => {
+      btn.onclick = () => {
+        document.body.className = btn.dataset.theme;
+      };
+    });
+
+    // Abas
+    const tabs = document.querySelectorAll('[role="tab"]');
+    tabs.forEach((tab) => {
+      tab.onclick = () => {
+        tabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+        tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+      };
+    });
+
+    // Ouvir aba
+    document.getElementById("btn-ler").onclick = () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const ativa = document.querySelector(".panel.active");
+      const utter = new SpeechSynthesisUtterance(ativa.innerText);
+      utter.lang = "pt-BR";
+      window.speechSynthesis.speak(utter);
+    };
+
+    // Popular Livros e Léxico
+    const listaLivros = document.getElementById("lista-livros");
+    const detalheLivro = document.getElementById("detalhe-livro");
+    LIVROS.forEach((l) => {
+      const btn = document.createElement("button");
+      btn.className = "card";
+      btn.innerHTML = `<strong>${l.nome}</strong><br><small style="color:var(--muted)">Clique para abrir</small>`;
+      btn.onclick = () => {
+        detalheLivro.style.display = "block";
+        detalheLivro.textContent = `${l.nome}: ${l.resumo}`;
+      };
+      listaLivros.appendChild(btn);
+    });
+
+    const listaLexico = document.getElementById("lista-lexico");
+    LEXICO.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `<strong>${item.termo}</strong><p style="margin:0.35rem 0 0">${item.signif}</p>`;
+      listaLexico.appendChild(div);
+    });
+
+    // Pergunte ao Teólogo (/api/teologo + fallback offline)
+    const BASE_OFFLINE = [
+      {
+        keys: ["73", "deuterocan", "livros", "macabeus", "tobias"],
+        titulo: "73 livros na Bíblia Católica",
+        texto: "São 46 no Antigo Testamento (incluindo 7 deuterocanônicos presentes na tradição grega/Septuaginta) e 27 no Novo Testamento."
+      },
+      {
+        keys: ["abba", "aramaico", "shalom", "emanuel", "hebraico"],
+        titulo: "Termos em hebraico e aramaico",
+        texto: "Abba expressa intimidade filial com o Pai; Shalom indica paz integral; Emanuel significa Deus conosco."
+      },
+      {
+        keys: ["começar", "ler", "iniciante", "lectio"],
+        titulo: "Como começar a ler",
+        texto: "Inicie por Lucas e Salmos, depois avance para Atos e Gênesis, usando a Lectio Divina."
+      }
+    ];
+
+    function responderOffline(pergunta) {
+      const q = pergunta.toLowerCase();
+      const found = BASE_OFFLINE.find((x) => x.keys.some((k) => q.includes(k)));
+      if (found) return `${found.titulo}\n\n${found.texto}`;
+      return "Modo offline ativo: sem conexão com /api/teologo no momento. Tente perguntar sobre 73 livros, deuterocanônicos, Abba/Shalom ou como começar a ler.";
+    }
+
+    const form = document.getElementById("form-teologo");
+    const inputPergunta = document.getElementById("pergunta-teologo");
+    const inputContexto = document.getElementById("contexto-teologo");
+    const btnEnviar = document.getElementById("btn-enviar-teologo");
+    const statusEl = document.getElementById("status-teologo");
+    const respostaEl = document.getElementById("resposta-teologo");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pergunta = inputPergunta.value.trim();
+      const contexto = inputContexto.value.trim();
+      if (!pergunta) {
+        statusEl.textContent = "Digite uma pergunta antes de enviar.";
+        return;
+      }
+
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Consultando...";
+      statusEl.textContent = "Buscando resposta em /api/teologo...";
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 18000);
+
+      try {
+        const res = await fetch("/api/teologo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pergunta, contexto }),
+          signal: controller.signal
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.resposta) throw new Error(data.error || "Falha na API");
+
+        respostaEl.style.display = "block";
+        respostaEl.innerHTML = `<div class="badge-ok">Online • /api/teologo</div>\n${data.resposta.replace(/</g, "&lt;")}`;
+        statusEl.textContent = "Consulta concluída.";
+      } catch {
+        const offlineText = responderOffline(pergunta);
+        respostaEl.style.display = "block";
+        respostaEl.innerHTML = `<div class="badge-warn">Fallback Offline</div>\n${offlineText.replace(/</g, "&lt;")}`;
+        statusEl.textContent = "Exibindo resposta local offline.";
+      } finally {
+        clearTimeout(timer);
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Consultar Teólogo";
+      }
+    });
+  </script>
+</body>
+</html>
