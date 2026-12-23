@@ -132,6 +132,20 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    .museum-3d-stage {
+      background: radial-gradient(circle at 30% 20%, rgba(226, 196, 120, 0.22), rgba(20, 38, 64, 0.06) 70%);
+      perspective: 700px;
+    }
+
+    .museum-3d-stage svg {
+      filter: drop-shadow(0 12px 14px rgba(20, 38, 64, 0.22));
+      transition: transform 0.28s ease;
+    }
+
+    .museum-item:hover .museum-3d-stage svg {
+      transform: translateY(-4px) scale(1.04) rotateY(6deg);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -253,7 +267,6 @@
         <p id="books-count" class="text-xs vv-muted mt-3 font-medium">Exibindo 73 livros</p>
       </div>
 
-      <!-- Contêiner separado por Testamento -->
       <div id="books-sections" class="space-y-10"></div>
     </section>
 
@@ -270,7 +283,7 @@
     <section id="tab-parabolas" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Parábolas de Jesus</h2>
-        <p class="vv-muted text-sm sm:text-base max-w-3xl">Clique em uma parábola para ver contexto, significado e aplicação.</p>
+        <p class="vv-muted text-sm sm:text-base max-w-3xl">Clique em uma parábola para ver contexto histórico, significado teológico e exemplos práticos da vida diária.</p>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div id="parables-list" class="space-y-3"></div>
@@ -331,7 +344,10 @@
     <!-- SEÇÃO 7: MUSEU -->
     <section id="tab-museu" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Museu da Época de Jesus</h2>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Museu da Época de Jesus (Objetos em 3D)</h2>
+        <p class="vv-muted text-sm sm:text-base max-w-3xl">
+          Objetos do século I renderizados com iluminação e profundidade em SVG 3D. Clique em qualquer peça para ver detalhes históricos, passagens bíblicas e sentido espiritual.
+        </p>
       </div>
       <div id="museum-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
@@ -425,24 +441,6 @@
         terms: '<strong>Tehillim (תְּהִלִּים)</strong> — Hebraico: "Louvores". <strong>Selah</strong> — indicação musical provável de pausa.',
         tip: 'Reze um Salmo por dia (ex.: 23, 51 ou 91).'
       },
-      'Provérbios': {
-        summary: 'Máximas e conselhos práticos sobre sabedoria, justiça, prudência, família e honestidade.',
-        curiosities: 'No Oriente Próximo antigo, a sabedoria era passada de pais para filhos e nas portas das cidades.',
-        terms: '<strong>Chokmah (חָכְמָה)</strong> — Hebraico: "Sabedoria prática".',
-        tip: 'Leia um capítulo por dia conforme o dia do mês.'
-      },
-      'Sabedoria': {
-        summary: 'Livro deuterocanônico escrito em grego em Alexandria. Exalta a sabedoria divina que governa o mundo e afirma com clareza a imortalidade da alma.',
-        curiosities: 'Alexandria reunia uma grande comunidade judaica de língua grega em diálogo com a cultura clássica.',
-        terms: '<strong>Sophia (Σοφία)</strong> — Grego: sabedoria criadora associada ao Verbo de Deus.',
-        tip: 'Destaque para Sabedoria 3,1-9.'
-      },
-      'Isaías': {
-        summary: 'Um dos maiores profetas da Bíblia. Anuncia justiça, consola no exílio e traz profecias luminosas sobre o Emanuel e o Servo Sofredor.',
-        curiosities: 'Os rolos de Qumran preservam quase todo o livro com notável fidelidade.',
-        terms: '<strong>Immanu’El (עִמָּנוּאֵל)</strong> — Hebraico: "Deus conosco".',
-        tip: 'Compare Isaías 7,14 e 53 com os Evangelhos.'
-      },
       'Lucas': {
         summary: 'Evangelho da misericórdia, da oração e da atenção aos pobres e marginalizados, com relatos únicos da infância de Jesus e parábolas como o Bom Samaritano e o Filho Pródigo.',
         curiosities: 'Lucas escreve em grego literário refinado e conecta a história de Jesus à história universal do Império Romano.',
@@ -481,9 +479,55 @@
     ];
 
     const PARABLES = [
-      { title: 'O Semeador (Mc 4)', context: 'Agricultura na Galileia.', meaning: 'A Palavra de Deus é semeada com generosidade; o acolhimento depende do coração.' },
-      { title: 'O Bom Samaritano (Lc 10)', context: 'Estrada entre Jerusalém e Jericó.', meaning: 'Próximo é quem age com misericórdia concreta, além de fronteiras.' },
-      { title: 'O Filho Pródigo (Lc 15)', context: 'Família e herança.', meaning: 'A misericórdia do Pai antecipa o retorno do pecador.' }
+      {
+        title: 'O Semeador',
+        ref: 'Mc 4,1-20 • Mt 13,1-23 • Lc 8,4-15',
+        context: 'Na Galileia, as faixas de cultivo ficavam ao lado de trilhas pisadas, solo rochoso e mato espinhoso.',
+        meaning: 'Deus lança a Palavra sem economizar. A diferença não está na semente, mas na abertura e constância do coração.',
+        example: 'Exemplo prático: ouvir uma homilia ou ler o Evangelho no ônibus e, em vez de esquecer em 5 minutos, anotar uma atitude concreta para o dia.'
+      },
+      {
+        title: 'O Bom Samaritano',
+        ref: 'Lc 10,25-37',
+        context: 'A descida de Jerusalém a Jericó era um desfiladeiro perigoso; samaritanos e judeus viviam em forte tensão histórica.',
+        meaning: 'O próximo não é apenas quem pensa igual ou pertence ao mesmo grupo, mas quem se aproxima com compaixão ativa.',
+        example: 'Exemplo prático: ajudar alguém em crise fora do seu círculo social, de trabalho ou paróquia — sem terceirizar a caridade.'
+      },
+      {
+        title: 'O Filho Pródigo (Pai Misericordioso)',
+        ref: 'Lc 15,11-32',
+        context: 'Pedir a herança com o pai ainda vivo equivalia a desejar a morte dele; correr ao encontro do filho era impensável para um patriarca.',
+        meaning: 'A misericórdia de Deus é maior que a ruptura do pecado e também convida o irmão mais velho a superar o orgulho.',
+        example: 'Exemplo prático: voltar à confissão após anos afastado sem esperar "merecer" primeiro, e acolher quem retorna sem ressentimento.'
+      },
+      {
+        title: 'A Ovelha Perdida',
+        ref: 'Lc 15,3-7 • Mt 18,12-14',
+        context: 'Pastores conheciam cada ovelha pelo comportamento; deixar 99 em segurança para buscar uma expressa zelo extremo.',
+        meaning: 'Nenhuma alma é estatística para Deus. A alegria do Céu está na recuperação de quem se afastou.',
+        example: 'Exemplo prático: enviar mensagem ou visitar um amigo ou familiar que sumiu da comunidade.'
+      },
+      {
+        title: 'O Grão de Mostarda e o Fermento',
+        ref: 'Mt 13,31-33 • Lc 13,18-21',
+        context: 'A mostarda era minúscula, mas crescia como arbusto; uma pitada de fermento transformava toda a massa.',
+        meaning: 'O Reino de Deus começa pequeno, discreto e quase invisível, mas tem força interior para transformar tudo.',
+        example: 'Exemplo prático: um gesto honesto, um pedido de perdão ou uma família que reza unida transformam o ambiente ao redor.'
+      },
+      {
+        title: 'O Tesouro Escondido e a Pérola',
+        ref: 'Mt 13,44-46',
+        context: 'Em épocas sem bancos, campos escondiam cofres; pérolas do Índico/Mar Vermelho eram a maior fortuna possível.',
+        meaning: 'Encontrar Cristo e o Reino exige decisão alegre e reordenação de prioridades, não apenas curiosidade.',
+        example: 'Exemplo prático: abrir mão de hábitos, vícios ou vaidades que sufocam sua vida espiritual.'
+      },
+      {
+        title: 'Os Trabalhadores da Última Hora',
+        ref: 'Mt 20,1-16',
+        context: 'Diaristas aguardavam na praça; o denário era o mínimo necessário para sustentar a família naquele dia.',
+        meaning: 'A salvação é graça, não salário por mérito. Deus é generoso com quem chega tarde e pede que não haja inveja.',
+        example: 'Exemplo prático: alegrar-se quando alguém recebe a graça da conversão no fim da vida, sem medir a misericórdia de Deus com régua contábil.'
+      }
     ];
 
     const GENEALOGIES = [
@@ -499,9 +543,132 @@
     ];
 
     const MUSEUM = [
-      { name: 'Lamparina a Azeite', info: 'Iluminava casas e vigílias; símbolo da vigilância cristã (Mt 25).' },
-      { name: 'Talha de Pedra', info: 'Usada para purificações judaicas; presente em Caná (Jo 2).' },
-      { name: 'Denário Romano', info: 'Moeda do tributo; base do ensino sobre César e Deus (Mc 12).' }
+      {
+        name: 'Lamparina a Azeite',
+        passages: 'Mt 25,1-13 • Lc 15,8',
+        history: 'Moldada em argila no século I, usava azeite de oliva e pavio de linho. Iluminava casas, escadas e vigílias noturnas.',
+        spirituality: 'Símbolo da vigilância cristã e da fé alimentada pela oração e pela caridade.',
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
+          <defs>
+            <linearGradient id="lampClay" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E2B46A"/>
+              <stop offset="60%" stop-color="#B87A3D"/>
+              <stop offset="100%" stop-color="#6E421B"/>
+            </linearGradient>
+            <radialGradient id="flameGlow" cx="50%" cy="60%" r="55%">
+              <stop offset="0%" stop-color="#FFFDE7"/>
+              <stop offset="55%" stop-color="#FFD54F"/>
+              <stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="90" cy="104" rx="56" ry="9" fill="#142640" opacity="0.22"/>
+          <ellipse cx="145" cy="48" rx="22" ry="26" fill="url(#flameGlow)"/>
+          <path d="M145 20 C154 34, 155 46, 145 55 C135 46, 136 34, 145 20 Z" fill="#FFB300"/>
+          <path d="M36 66 C36 48, 66 42, 98 46 L138 48 L138 62 L106 78 C82 90, 36 86, 36 66 Z" fill="url(#lampClay)"/>
+          <ellipse cx="78" cy="58" rx="18" ry="6" fill="#4A2B12" opacity="0.55"/>
+          <path d="M36 64 C20 56, 22 40, 38 42" fill="none" stroke="#9E632B" stroke-width="7" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        name: 'Talha de Pedra (Purificação)',
+        passages: 'Jo 2,1-11 • Mc 7,3-4',
+        history: 'Esculpidas em calcário local, as talhas não absorviam impureza ritual segundo a tradição judaica; cada uma comportava cerca de 80 a 120 litros.',
+        spirituality: 'Em Caná, a água da purificação antiga torna-se o vinho novo da Aliança inaugurada por Jesus.',
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
+          <defs>
+            <linearGradient id="stone3d" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E7E1D5"/>
+              <stop offset="50%" stop-color="#BFB5A3"/>
+              <stop offset="100%" stop-color="#7B7162"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="90" cy="108" rx="44" ry="8" fill="#142640" opacity="0.22"/>
+          <path d="M62 24 H118 L112 36 C132 52, 134 86, 114 102 H66 C46 86, 48 52, 68 36 Z" fill="url(#stone3d)"/>
+          <ellipse cx="90" cy="24" rx="28" ry="7" fill="#D5CCBC" stroke="#8F8473" stroke-width="2"/>
+          <path d="M60 54 Q90 64 120 54" fill="none" stroke="#685F52" stroke-width="2.5" opacity="0.65"/>
+          <path d="M56 76 Q90 88 124 76" fill="none" stroke="#685F52" stroke-width="2.5" opacity="0.65"/>
+        </svg>`
+      },
+      {
+        name: 'Denário Romano',
+        passages: 'Mt 22,19-21 • Mc 12,15-17',
+        history: 'Moeda de prata equivalente ao salário diário de um trabalhador rural; trazia a efígie e a inscrição do imperador.',
+        spirituality: 'Ensina a discernir esferas: pagar o que é justo na sociedade sem idolatrar o poder terreno.',
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
+          <defs>
+            <linearGradient id="silver3d" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F5F7FA"/>
+              <stop offset="50%" stop-color="#B8C2CC"/>
+              <stop offset="100%" stop-color="#6C7785"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="90" cy="103" rx="46" ry="8" fill="#142640" opacity="0.22"/>
+          <ellipse cx="94" cy="64" rx="40" ry="36" fill="#687380"/>
+          <ellipse cx="88" cy="60" rx="40" ry="36" fill="url(#silver3d)" stroke="#DCE3EA" stroke-width="2"/>
+          <circle cx="88" cy="52" r="11" fill="#8C97A4"/>
+          <path d="M68 84 C72 68, 104 68, 108 84" fill="#8C97A4"/>
+        </svg>`
+      },
+      {
+        name: 'Rolo da Torá / Escrituras',
+        passages: 'Lc 4,16-20 • At 17,11',
+        history: 'Pergaminho costurado em colunas, enrolado em dois bastões de madeira (<em>etz חיים</em>), lido em voz alta nas sinagogas.',
+        spirituality: 'Recorda a centralidade da Palavra proclamada na liturgia e acolhida com reverência.',
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
+          <defs>
+            <linearGradient id="scrollParch" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF9E6"/>
+              <stop offset="100%" stop-color="#DFC896"/>
+            </linearGradient>
+            <linearGradient id="woodRod" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8D5524"/>
+              <stop offset="100%" stop-color="#4A270B"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="90" cy="104" rx="58" ry="8" fill="#142640" opacity="0.2"/>
+          <rect x="40" y="30" width="100" height="58" rx="4" fill="url(#scrollParch)"/>
+          <line x1="56" y1="44" x2="124" y2="44" stroke="#7A6542" stroke-width="2.5" stroke-dasharray="18 6"/>
+          <line x1="56" y1="58" x2="124" y2="58" stroke="#7A6542" stroke-width="2.5" stroke-dasharray="22 5"/>
+          <line x1="56" y1="72" x2="112" y2="72" stroke="#7A6542" stroke-width="2.5" stroke-dasharray="14 6"/>
+          <rect x="30" y="18" width="14" height="82" rx="6" fill="url(#woodRod)"/>
+          <rect x="136" y="18" width="14" height="82" rx="6" fill="url(#woodRod)"/>
+        </svg>`
+      },
+      {
+        name: 'Cajado do Pastor',
+        passages: 'Sl 23,4 • Jo 10,11-14',
+        history: 'Madeira resistente com curvatura superior, usada para apoiar caminhadas em encostas, afastar animais e guiar o rebanho.',
+        spirituality: 'Imagem de Cristo, o Bom Pastor, cuja autoridade é serviço, proteção e ternura.',
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
+          <defs>
+            <linearGradient id="staffWood" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C48B4B"/>
+              <stop offset="100%" stop-color="#5E3714"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="96" cy="107" rx="28" ry="6" fill="#142640" opacity="0.22"/>
+          <path d="M92 104 L92 34 C92 18, 124 18, 124 34 C124 44, 114 48, 108 44" fill="none" stroke="url(#staffWood)" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="108" cy="44" r="4" fill="#E2C478"/>
+        </svg>`
+      },
+      {
+        name: 'Sandália de Couro',
+        passages: 'Mc 6,9 • Lc 15,22 • Ef 6,15',
+        history: 'Sola de couro curtido presa por tiras; no Oriente antigo, lavar os pés do hóspede era gesto de acolhida e serviço.',
+        spirituality: 'Expressa a prontidão missionária para anunciar o Evangelho da paz e a dignidade do discípulo.',
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
+          <defs>
+            <linearGradient id="leather3d" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#A66734"/>
+              <stop offset="100%" stop-color="#4A2810"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="92" cy="101" rx="54" ry="9" fill="#142640" opacity="0.22"/>
+          <path d="M36 74 C40 92, 128 96, 146 76 C152 68, 134 56, 98 58 C66 60, 32 58, 36 74 Z" fill="url(#leather3d)"/>
+          <path d="M58 67 Q78 36 104 65" fill="none" stroke="#C49A3A" stroke-width="6" stroke-linecap="round"/>
+          <path d="M98 66 Q116 44 134 69" fill="none" stroke="#C49A3A" stroke-width="5" stroke-linecap="round"/>
+        </svg>`
+      }
     ];
 
     // Acessibilidade
@@ -579,7 +746,7 @@
       modal.classList.remove('flex');
     };
 
-    // Livros (separados por AT e NT + modal estruturado)
+    // Livros
     const booksSections = document.getElementById('books-sections');
     const booksCount = document.getElementById('books-count');
     const searchInput = document.getElementById('book-search');
@@ -724,15 +891,42 @@
       </article>
     `).join('');
 
-    // Parábolas
+    // Parábolas detalhadas
     const parablesList = document.getElementById('parables-list');
     const parableDetail = document.getElementById('parable-detail');
     const renderParable = (i) => {
       const p = PARABLES[i];
-      parableDetail.innerHTML = `<h3 class="font-serif text-2xl font-bold mb-2">${p.title}</h3><p class="text-xs uppercase font-bold text-gold-dark dark:text-gold mb-3">${p.context}</p><p class="text-sm leading-relaxed">${p.meaning}</p>`;
+      parableDetail.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-gold-dark dark:text-gold">${p.ref}</span>
+            <h3 class="font-serif text-2xl font-bold mt-1">${p.title}</h3>
+          </div>
+          <button type="button" id="btn-parable-tts" class="text-xs px-3 py-1.5 rounded-lg border border-gold hover:bg-gold hover:text-navy transition">🔊 Ouvir parábola</button>
+        </div>
+        <div class="space-y-4 text-sm leading-relaxed">
+          <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
+            <h4 class="font-bold text-gold-dark dark:text-gold mb-1">Contexto Histórico</h4>
+            <p>${p.context}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
+            <h4 class="font-bold text-gold-dark dark:text-gold mb-1">Entendimento Teológico</h4>
+            <p>${p.meaning}</p>
+          </div>
+          <div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5">
+            <h4 class="font-bold mb-1">Exemplo Prático</h4>
+            <p class="vv-muted">${p.example}</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('btn-parable-tts').onclick = () =>
+        speakText(`${p.title}. Contexto: ${p.context} Significado: ${p.meaning} ${p.example}`);
     };
     parablesList.innerHTML = PARABLES.map((p, i) => `
-      <button type="button" data-p="${i}" class="w-full vv-card vv-card-hover rounded-xl p-4 text-left font-semibold text-sm">${p.title}</button>
+      <button type="button" data-p="${i}" class="w-full vv-card vv-card-hover rounded-xl p-4 text-left">
+        <div class="font-semibold text-sm">${p.title}</div>
+        <div class="text-xs vv-muted mt-0.5">${p.ref}</div>
+      </button>
     `).join('');
     document.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => renderParable(Number(b.dataset.p))));
     renderParable(0);
@@ -758,15 +952,33 @@
     document.querySelectorAll('[data-d]').forEach((b) => (b.onclick = () => renderDict(Number(b.dataset.d))));
     renderDict(0);
 
-    // Museu
-    document.getElementById('museum-grid').innerHTML = MUSEUM.map((m) => `
-      <button type="button" class="museum-item vv-card vv-card-hover rounded-2xl p-5 text-left" data-name="${m.name}" data-info="${m.info}">
-        <h3 class="font-serif text-lg font-bold mb-1">${m.name}</h3>
-        <p class="text-xs vv-muted">Clique para ver detalhes</p>
+    // Museu em 3D (SVG)
+    const museumGrid = document.getElementById('museum-grid');
+    museumGrid.innerHTML = MUSEUM.map((m, idx) => `
+      <button type="button" data-m="${idx}" class="museum-item vv-card vv-card-hover rounded-2xl overflow-hidden text-left flex flex-col">
+        <div class="museum-3d-stage h-36 flex items-center justify-center border-b vv-border">${m.svg}</div>
+        <div class="p-4 flex-1">
+          <div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold mb-1">${m.passages}</div>
+          <h3 class="font-serif text-lg font-bold mb-1">${m.name}</h3>
+          <p class="text-xs vv-muted line-clamp-2">${m.history}</p>
+        </div>
       </button>
     `).join('');
     document.querySelectorAll('.museum-item').forEach((el) => {
-      el.onclick = () => openModal('Museu da Época de Jesus', el.dataset.name, `<p>${el.dataset.info}</p>`);
+      el.onclick = () => {
+        const m = MUSEUM[Number(el.dataset.m)];
+        openModal(`Museu 3D • ${m.passages}`, m.name, `
+          <div class="museum-3d-stage rounded-xl p-5 flex items-center justify-center border vv-border">${m.svg}</div>
+          <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
+            <h4 class="font-bold text-gold-dark dark:text-gold mb-1">Contexto Histórico</h4>
+            <p>${m.history}</p>
+          </div>
+          <div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5">
+            <h4 class="font-bold mb-1">Sentido Espiritual</h4>
+            <p class="vv-muted">${m.spirituality}</p>
+          </div>
+        `);
+      };
     });
 
     // Pergunte ao Teólogo — fetch("/api/teologo") com loading, erro e fallback offline
