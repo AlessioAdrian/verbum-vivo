@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
-
   <script>
     tailwind.config = {
       theme: {
@@ -31,7 +30,6 @@
       },
     };
   </script>
-
   <style>
     :root {
       --base-font-size: 16px;
@@ -44,19 +42,16 @@
       --accent: #C49A3A;
       --accent-text: #FFFFFF;
     }
-
     html {
       font-size: var(--base-font-size);
       scroll-behavior: smooth;
     }
-
     body {
       background-color: var(--bg-page);
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-
     body.theme-dark {
       --bg-page: #0F1724;
       --bg-card: #182334;
@@ -67,7 +62,6 @@
       --accent: #D4AF55;
       --accent-text: #0F1724;
     }
-
     body.theme-contrast {
       --bg-page: #000000;
       --bg-card: #000000;
@@ -78,36 +72,29 @@
       --accent: #FFFF00;
       --accent-text: #000000;
     }
-
     .vv-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-
     .vv-card-hover:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
       box-shadow: 0 10px 25px -5px rgba(20, 38, 64, 0.08);
     }
-
     body.theme-contrast .vv-card {
       border-width: 2px;
     }
-
     .vv-muted {
       color: var(--text-muted);
     }
-
     .vv-nav {
       background-color: var(--bg-nav);
     }
-
     .vv-border {
       border-color: var(--border-soft);
     }
-
     button:focus-visible,
     a:focus-visible,
     input:focus-visible,
@@ -116,7 +103,6 @@
       outline: 3px solid var(--accent);
       outline-offset: 2px;
     }
-
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -124,7 +110,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
     .fade-in {
       animation: fadeIn 0.3s ease-in-out;
     }
@@ -132,24 +117,20 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     .museum-3d-stage {
       background: radial-gradient(circle at 30% 20%, rgba(226, 196, 120, 0.22), rgba(20, 38, 64, 0.06) 70%);
       perspective: 700px;
     }
-
     .museum-3d-stage svg {
       filter: drop-shadow(0 12px 14px rgba(20, 38, 64, 0.22));
       transition: transform 0.28s ease;
     }
-
     .museum-item:hover .museum-3d-stage svg {
       transform: translateY(-4px) scale(1.04) rotateY(6deg);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
   <!-- Barra de Acessibilidade Persistente -->
   <div role="region" aria-label="Controles de Acessibilidade" class="sticky top-0 z-50 vv-nav text-white border-b border-gold/40 shadow-md">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
@@ -159,13 +140,11 @@
         <button id="btn-font-reset" type="button" aria-label="Restaurar tamanho padrão da fonte" class="px-2.5 py-1 rounded bg-white/10 hover:bg-gold hover:text-navy font-semibold transition">A</button>
         <button id="btn-font-inc" type="button" aria-label="Aumentar tamanho da fonte" class="px-2.5 py-1 rounded bg-white/10 hover:bg-gold hover:text-navy font-semibold transition">A+</button>
       </div>
-
       <div class="flex items-center gap-1.5" role="group" aria-label="Modo de contraste">
         <button id="btn-theme-light" type="button" aria-pressed="true" class="px-2.5 py-1 rounded bg-gold text-navy font-semibold transition">Claro</button>
         <button id="btn-theme-dark" type="button" aria-pressed="false" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition">Escuro</button>
         <button id="btn-theme-contrast" type="button" aria-pressed="false" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition">Alto Contraste</button>
       </div>
-
       <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Leitura em voz alta">
         <button id="btn-tts-play" type="button" aria-label="Ouvir seção atual ou texto selecionado" class="px-2.5 py-1 rounded bg-gold text-navy font-semibold hover:bg-gold-light transition flex items-center gap-1">
           <span aria-hidden="true">🔊</span> <span class="hidden md:inline">Ouvir</span>
@@ -183,7 +162,6 @@
     </div>
     <div id="tts-status" aria-live="polite" class="sr-only"></div>
   </div>
-
   <!-- Cabeçalho Principal -->
   <header class="vv-nav text-white pt-6 pb-4 px-4 sm:px-6 border-b-4 border-gold">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -199,12 +177,10 @@
           <p class="text-xs sm:text-sm text-gold-light font-medium">By Aléssio Adrian Chiuratto - Bíblia Católica Interativa — 73 Livros, História, Línguas Originais e Teologia</p>
         </div>
       </div>
-
       <p class="text-xs sm:text-sm text-white/80 italic max-w-md md:text-right">
         "Lâmpada para os meus pés é a tua palavra e luz para o meu caminho." — Salmo 119,105
       </p>
     </div>
-
     <nav aria-label="Seções principais" class="max-w-7xl mx-auto mt-5 overflow-x-auto no-scrollbar">
       <div role="tablist" class="flex items-center gap-1.5 sm:gap-2 min-w-max pb-1">
         <button role="tab" data-tab="livros" aria-selected="true" class="tab-btn px-3.5 py-2 rounded-t-lg text-sm font-semibold bg-gold text-navy transition">📚 73 Livros</button>
@@ -218,18 +194,15 @@
       </div>
     </nav>
   </header>
-
   <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
     <!-- SEÇÃO 1: 73 LIVROS -->
     <section id="tab-livros" role="tabpanel" class="tab-panel fade-in">
       <div class="mb-6">
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Os 73 Livros da Bíblia Católica</h2>
         <p class="vv-muted text-sm sm:text-base max-w-3xl">
-          Antigo e Novo Testamento separados para facilitar o estudo. Clique em qualquer livro para abrir o resumo didático, curiosidades históricas e significados em hebraico, aramaico e grego.
+          Antigo e Novo Testamento separados para facilitar o estudo. Clique em qualquer livro para abrir o contexto pré-leitura, o resumo didático, curiosidades históricas e significados em hebraico, aramaico e grego.
         </p>
       </div>
-
       <div class="vv-card rounded-2xl p-4 mb-6 shadow-sm">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
@@ -266,10 +239,8 @@
         </div>
         <p id="books-count" class="text-xs vv-muted mt-3 font-medium">Exibindo 73 livros</p>
       </div>
-
       <div id="books-sections" class="space-y-10"></div>
     </section>
-
     <!-- SEÇÃO 2: CONEXÕES AT ↔ NT -->
     <section id="tab-conexoes" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -280,7 +251,6 @@
       </div>
       <div id="connections-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
-
     <!-- SEÇÃO 3: PARÁBOLAS -->
     <section id="tab-parabolas" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -292,7 +262,6 @@
         <div id="parable-detail" class="lg:col-span-2 vv-card rounded-2xl p-6 shadow-sm"></div>
       </div>
     </section>
-
     <!-- SEÇÃO 4: COMO COMEÇAR -->
     <section id="tab-comecar" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -301,7 +270,6 @@
           A Bíblia não é apenas um livro, mas uma pequena biblioteca inspirada por Deus. Veja um passo a passo acolhedor para iniciar sua jornada de leitura e oração sem se sentir perdido.
         </p>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
         <article class="vv-card rounded-2xl p-6">
           <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold-dark text-xs font-bold mb-3">PASSO 1</span>
@@ -318,7 +286,6 @@
           </p>
         </article>
       </div>
-
       <div class="vv-card rounded-2xl p-6 mb-8 border-l-4 border-l-gold">
         <h3 class="font-serif text-2xl font-bold mb-1">Lectio Divina (Leitura Orante) em 4 Passos</h3>
         <p class="vv-muted text-sm mb-5">O método tradicional da Igreja Católica para transformar a leitura bíblica em encontro pessoal com Deus:</p>
@@ -341,7 +308,6 @@
           </div>
         </div>
       </div>
-
       <div class="vv-card rounded-2xl p-6">
         <h3 class="font-serif text-xl font-bold mb-4">Plano Inicial de 7 Dias (15 min por dia)</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
@@ -355,7 +321,6 @@
         </div>
       </div>
     </section>
-
     <!-- SEÇÃO 5: GENEALOGIAS -->
     <section id="tab-genealogias" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -366,7 +331,6 @@
       </div>
       <div id="genealogy-timeline" class="space-y-5"></div>
     </section>
-
     <!-- SEÇÃO 6: DICIONÁRIO -->
     <section id="tab-dicionario" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -380,7 +344,6 @@
         <div id="dictionary-detail" class="lg:col-span-2 vv-card rounded-2xl p-6 shadow-sm"></div>
       </div>
     </section>
-
     <!-- SEÇÃO 7: MUSEU -->
     <section id="tab-museu" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -391,7 +354,6 @@
       </div>
       <div id="museum-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
-
     <!-- SEÇÃO 8: PERGUNTE AO TEÓLOGO -->
     <section id="tab-teologo" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -400,7 +362,6 @@
           Respostas orientadas pela Bíblia Católica, pelo Catecismo da Igreja Católica e pela Tradição via <code>/api/teologo</code>.
         </p>
       </div>
-
       <div class="vv-card rounded-2xl p-5 sm:p-6 shadow-sm max-w-4xl">
         <p class="text-xs font-semibold uppercase tracking-wider vv-muted mb-2">Perguntas sugeridas:</p>
         <div class="flex flex-wrap gap-2 mb-5">
@@ -409,7 +370,6 @@
           <button type="button" class="quick-q px-3 py-1.5 rounded-full text-xs border border-gold/60 hover:bg-gold hover:text-navy transition">Qual a diferença entre parábola e alegoria?</button>
           <button type="button" class="quick-q px-3 py-1.5 rounded-full text-xs border border-gold/60 hover:bg-gold hover:text-navy transition">Por que Jesus usava a palavra "Abba"?</button>
         </div>
-
         <form id="theologian-form" class="space-y-3">
           <label for="theologian-input" class="sr-only">Digite sua pergunta bíblica ou teológica</label>
           <textarea id="theologian-input" rows="3" placeholder="Ex.: Como explicar o livro do Apocalipse de forma simples e católica?" class="w-full rounded-xl border vv-border bg-transparent p-3.5 text-sm resize-none"></textarea>
@@ -420,7 +380,6 @@
             </button>
           </div>
         </form>
-
         <div id="theologian-response-container" class="hidden mt-6 pt-5 border-t vv-border">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div>
@@ -433,14 +392,11 @@
         </div>
       </div>
     </section>
-
   </main>
-
   <footer class="vv-nav text-white/80 py-6 px-4 text-center text-xs border-t border-gold/30 mt-10">
     <p class="font-serif text-sm text-gold-light mb-1">Verbum Vivo — Bíblia Católica Interativa</p>
     <p>Desenvolvido com acessibilidade, carinho e fidelidade às Escrituras e à Tradição Católica. By Aléssio Adrian Chiuratto</p>
   </footer>
-
   <!-- Modal -->
   <div id="vv-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
     <div class="vv-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border-2 border-gold/50">
@@ -454,45 +410,136 @@
       <div id="modal-body" class="p-5 sm:p-6 space-y-5 text-sm leading-relaxed"></div>
     </div>
   </div>
-
   <script>
     const RICH_BOOK_DETAILS = {
       'Gênesis': {
+        context: 'Livro inaugural do Pentateuco (Torá), que apresenta a origem do universo, da humanidade e das primeiras alianças de Deus com os patriarcas.',
         summary: 'Primeiro livro da Bíblia e do Pentateuco. Narra a criação do universo e da humanidade por amor, a queda pelo pecado original e a história dos patriarcas: Abraão, Isaac, Jacó e José do Egito. É o alicerce da História da Salvação.',
         curiosities: 'As tendas dos patriarcas eram feitas de pelo de cabra escuro, e a hospitalidade no deserto era uma lei sagrada: acolher um viajante significava salvar sua vida.',
         terms: '<strong>Bereshit (בְּרֵאשִׁית)</strong> — Hebraico: "No princípio". <strong>Adam (אָדָם)</strong> — Hebraico: ligado a <em>adamah</em> ("terra vermelha/solo"), lembrando nossa origem terrena e dignidade divina.',
         tip: 'Leia os capítulos 1 a 3 observando como Deus traz ordem ao caos e, depois, acompanhe a fé confiante de Abraão a partir do capítulo 12.'
       },
       'Êxodo': {
+        context: 'Continuação da saga patriarcal: Israel cresce no Egito, sofre opressão e é chamado à liberdade e à Aliança no Monte Sinai.',
         summary: 'Relata a libertação do povo de Israel da escravidão no Egito sob a liderança de Moisés, a travessia do Mar Vermelho, a Aliança no Monte Sinai e a entrega dos Dez Mandamentos.',
         curiosities: 'O maná coletado no deserto estragava se guardado de um dia para o outro, exceto na véspera do sábado, ensinando o povo a confiar diariamente na providência de Deus.',
         terms: '<strong>Shemot (שְׁמוֹת)</strong> — Hebraico: "Nomes". <strong>Pesach (פֶּסַח)</strong> — Hebraico: "Páscoa / Passagem".',
         tip: 'Compare o capítulo 12 (Cordeiro Pascal) com a Última Ceia de Jesus nos Evangelhos.'
       },
+      'Rute': {
+        context: 'História breve e luminosa ambientada na época dos Juízes, centrada na fidelidade de uma mulher moabita à sogra Noemi.',
+        summary: 'Mostra como a lealdade familiar e a providência divina transformam viuvez e estrangeirice em linhagem messiânica (bisavó de Davi).',
+        curiosities: 'A lei do resgate (levirato) e a colheita nas bordas do campo protegiam viúvas e estrangeiros na sociedade agrária.',
+        terms: '<strong>Hesed (חֶסֶד)</strong> — Amor leal e compromisso concreto que vai além da obrigação legal.',
+        tip: 'Repare nos diálogos curtos: eles revelam caráter mais que longas descrições.'
+      },
       'Tobias': {
+        context: 'Narrativa familiar ambientada no exílio assírio em Nínive, integrando os livros deuterocanônicos da Bíblia Católica.',
         summary: 'Livro deuterocanônico encantador sobre a família de Tobit e seu filho Tobias no exílio em Nínive. Com a ajuda discreta do Arcanjo Rafael, Tobias vence provações, casa-se com Sara e cura a cegueira do pai.',
         curiosities: 'As viagens antigas eram feitas a pé por rotas comerciais empoeiradas e perigosas; por isso, um guia confiável e um cão de companhia faziam toda a diferença.',
         terms: '<strong>Toviyah (טוֹבִיָּה)</strong> — Hebraico: "O Senhor é bom". <strong>Refa’el (רָפָאֵל)</strong> — Hebraico: "Deus cura".',
         tip: 'Observe como Deus age silenciosamente na oração familiar e na caridade.'
       },
+      'Ester': {
+        context: 'Narrativa de corte na Pérsia (com acréscimos deuterocanônicos na Bíblia Católica que aprofundam a oração de Ester e Mardoqueu).',
+        summary: 'Mostra a inversão de um decreto de extermínio em livramento para o povo judeu, evidenciando coragem oportuna.',
+        curiosities: 'Nos trechos gregos preservados pela Igreja, a oração explícita a Deus ganha destaque central.',
+        terms: '<strong>Hadassah</strong> — Nome hebraico de Ester, ligado a "murta".',
+        tip: 'Leia com atenção a frase "quem sabe se não foi para um momento como este..." (Et 4,14).'
+      },
       'Salmos': {
+        context: 'O grande hinário e livro de orações de Israel, reunindo textos compostos ao longo de séculos para o culto no Templo e a oração pessoal.',
         summary: 'Coletânea de 150 hinos, louvores, súplicas, lamentações e agradecimentos compostos ao longo de séculos, muitos ligados ao Rei Davi. É o coração litúrgico da oração bíblica.',
         curiosities: 'Os salmos eram cantados no Templo de Jerusalém com harpas, liras, flautas e címbalos.',
         terms: '<strong>Tehillim (תְּהִלִּים)</strong> — Hebraico: "Louvores". <strong>Selah</strong> — indicação musical provável de pausa.',
         tip: 'Reze um Salmo por dia (ex.: 23, 51 ou 91).'
       },
+      'Jonas': {
+        context: 'Sátira profética e parábola em ação sobre um profeta que tenta fugir de Deus e de uma cidade rival (Nínive).',
+        summary: 'Ensina que a misericórdia de Deus alcança até os inimigos quando há arrependimento sincero.',
+        curiosities: 'Quase todo o livro é construído com ironia: marinheiros pagãos parecem mais piedosos que o profeta.',
+        terms: '<strong>Yonah (יוֹנָה)</strong> — Hebraico: "Pomba".',
+        tip: 'Observe o final em aberto: Deus questiona a dureza de Jonas para convidar o leitor.'
+      },
       'Lucas': {
+        context: 'Escrito por um médico e companheiro de São Paulo para comunidades de origem greco-romana, destacando a universalidade da salvação.',
         summary: 'Evangelho da misericórdia, da oração e da atenção aos pobres e marginalizados, com relatos únicos da infância de Jesus e parábolas como o Bom Samaritano e o Filho Pródigo.',
         curiosities: 'Lucas escreve em grego literário refinado e conecta a história de Jesus à história universal do Império Romano.',
         terms: '<strong>Euangelion (Εὐαγγέλιον)</strong> — Grego: "Boa Notícia". <strong>Kyrios (Κύριος)</strong> — Grego: "Senhor".',
         tip: 'Ótimo ponto de partida para quem lê o Novo Testamento pela primeira vez.'
       },
       'João': {
+        context: 'O mais teológico dos quatro Evangelhos, redigido no fim do século I para aprofundar a fé na divindade e humanidade de Jesus.',
         summary: 'Evangelho teológico que apresenta Jesus como o Verbo eterno encarnado, revelando sua identidade por meio de sinais, discursos e da entrega na cruz.',
         curiosities: 'A estrutura em sete sinais e sete declarações "Eu sou" ajuda o leitor a contemplar quem é Cristo.',
         terms: '<strong>Logos (Λόγος)</strong> — Grego: "Verbo / Palavra criadora". <strong>Amen, amen</strong> — Aramaico/Hebraico: dupla confirmação solene.',
         tip: 'Leia o Prólogo (Jo 1,1-18) e o capítulo 6 (Pão da Vida).'
       }
+    };
+
+    const CATEGORY_CONTEXT = {
+      Pentateuco: {
+        context: 'Primeira parte da Bíblia (Torá), que situa o leitor nas origens da criação, nas alianças de Deus e na caminhada do deserto rumo à Terra Prometida.',
+        curiosities: 'Redigido e reunido a partir de tradições orais e escritas antigas, moldou a identidade de Israel em torno da Lei e da Aliança.',
+        terms: '<strong>Torah (תּוֹרָה)</strong> — Hebraico: "Instrução / Caminho de vida", mais que um simples código jurídico.',
+        tip: 'Leia identificando o que Deus promete e como o povo responde à Aliança.'
+      },
+      Históricos: {
+        context: 'Narrativas que acompanham a conquista, os juízes, a monarquia, o exílio e a resistência da fé — incluindo os deuterocanônicos (Tobias, Judite, 1 e 2 Macabeus e trechos de Ester).',
+        curiosities: 'Misturam crônica cortesã, memória popular e teologia da história: o foco não é apenas o fato militar, mas o sentido espiritual.',
+        terms: '<strong>Davar (דָּבָר)</strong> — Hebraico: "Palavra / Fato histórico", unindo discurso e acontecimento.',
+        tip: 'Observe quem permanece fiel a Deus quando as instituições humanas falham.'
+      },
+      Sapienciais: {
+        context: 'Poesia, oração e reflexão existencial sobre sofrimento, sabedoria, amor e eternidade — incluindo Sabedoria e Eclesiástico no cânon católico.',
+        curiosities: 'Usam paralelismos poéticos, provérbios e diálogos para ensinar a ler a vida com temor de Deus e prudência.',
+        terms: '<strong>Chokmah / Sophia</strong> — Sabedoria que ordena a criação e orienta escolhas diárias.',
+        tip: 'Leia devagar, como quem escuta uma música ou reza um salmo.'
+      },
+      Proféticos: {
+        context: 'Denúncias contra a injustiça, chamados à conversão e promessas messiânicas — incluindo Baruque e trechos de Daniel na tradição católica.',
+        curiosities: 'Profetas não eram meros adivinhos de calendário; eram consciências públicas que falavam em nome de Deus em crises reais.',
+        terms: '<strong>Navi (נָבִיא)</strong> — Hebraico: "Porta-voz / Chamado", alguém cuja boca é emprestada a Deus.',
+        tip: 'Separe o cenário histórico imediato (assírios, babilônios, persas) da esperança messiânica.'
+      },
+      Evangelhos: {
+        context: 'Quatro retratos complementares da vida, palavras, morte e ressurreição de Jesus Cristo, escritos para comunidades com diferentes necessidades pastorais.',
+        curiosities: 'Cada evangelista organiza os mesmos episódios com um ângulo próprio (rei messiânico, servo em ação, médico/misericórdia, Verbo eterno).',
+        terms: '<strong>Euangelion (Εὐαγγέλιον)</strong> — Grego: "Boa Notícia" da salvação inaugurada em Cristo.',
+        tip: 'Pergunte-se em cada capítulo: "O que este episódio revela sobre quem Jesus é?"'
+      },
+      Atos: {
+        context: 'Continuação direta do Evangelho de Lucas, mostrando como o Espírito Santo impulsiona a Igreja de Jerusalém até Roma.',
+        curiosities: 'Retrata tensões reais entre judeus-cristãos e gentios, resolvidas em discernimento comunitário (como o Concílio de Jerusalém).',
+        terms: '<strong>Pneuma (Πνεῦμα)</strong> — Grego: Espírito que anima testemunho, unidade e missão.',
+        tip: 'Acompanhe os deslocamentos geográficos: eles marcam o avanço do Evangelho.'
+      },
+      Cartas: {
+        context: 'Cartas apostólicas (paulinas, deuteropaulinas, Hebreus e católicas) que aplicam o mistério pascal a crises concretas de fé, moral e unidade.',
+        curiosities: 'Eram lidas em voz alta nas reuniões dominicais e funcionavam como catequese viva à distância.',
+        terms: '<strong>Ekklesia (Ἐκκλησία)</strong> — Grego: assembleia convocada por Deus.',
+        tip: 'Identifique primeiro a ocasião da carta (problema ou dúvida) antes de isolar um versículo.'
+      },
+      Apocalipse: {
+        context: 'Literatura apocalíptica de consolação para cristãos perseguidos, usando símbolos cósmicos para afirmar a vitória final de Cristo.',
+        curiosities: 'Números, cores e bestas funcionam como código visual conhecido no Império Romano, não como manual de cronômetro.',
+        terms: '<strong>Apokalypsis (Ἀποκάλυψις)</strong> — Grego: "Revelação / Desvelamento" do que já reina no Céu.',
+        tip: 'Leia buscando esperança e perseverança, evitando leituras sensacionalistas.'
+      }
+    };
+
+    const EXTRA_BOOK_CONTEXTS = {
+      'Deuteronômio': 'Discursos de despedida de Moisés às portas da Terra Prometida, renovando a Aliança e o "Escuta, Israel" (Dt 6,4).',
+      'Judite': 'Narrativa deuterocanônica de coragem e confiança em Deus diante de um cerco opressor, destacando a providência que salva os humildes.',
+      '1 Macabeus': 'Crônica histórica da resistência armada e fiel contra a helenização forçada e a profanação do Templo.',
+      '2 Macabeus': 'Leitura teológica do mesmo período que explicita doutrinas centrais da fé católica, como a oração pelos defuntos e a ressurreição.',
+      'Eclesiástico': 'Também chamado Sirácida: manual denso de sabedoria prática, ética familiar, amizade e culto para a vida cotidiana.',
+      'Baruque': 'Oração de arrependimento do exílio e hino à Sabedoria, preparando a consolação de Jerusalém.',
+      'Mateus': 'Ponte entre o Antigo e o Novo Testamento, estruturado em cinco grandes discursos de Jesus (incluindo o Sermão da Montanha).',
+      'Marcos': 'O Evangelho mais direto e urgente, centrado no segredo messiânico e no caminho da cruz.',
+      'Romanos': 'Síntese teológica de São Paulo sobre graça, fé, Lei, justificação e vocação de judeus e gentios em Cristo.',
+      'Hebreus': 'Meditação profunda sobre Jesus como Sumo Sacerdote definitivo da Nova Aliança, superando os sacrifícios antigos.',
+      'Apocalipse': 'Visão litúrgica e profética do Cordeiro vitorioso que enxuga toda lágrima e renova todas as coisas.'
     };
 
     const BOOKS_BASE = [
@@ -510,7 +557,6 @@
       ['Filemon','NT','Cartas'],['Hebreus','NT','Cartas'],['Tiago','NT','Cartas'],['1 Pedro','NT','Cartas'],['2 Pedro','NT','Cartas'],['1 João','NT','Cartas'],['2 João','NT','Cartas'],['3 João','NT','Cartas'],['Judas','NT','Cartas'],
       ['Apocalipse','NT','Apocalipse']
     ];
-
     const CONNECTIONS = [
       {
         title: 'Cordeiro Pascal ↔ Jesus, Cordeiro de Deus',
@@ -549,7 +595,6 @@
         desc: 'Assim como Davi exulta diante da Arca que entra na montanha de Judá, Isabel exclama diante de Maria, que traz no ventre o Verbo encarnado.'
       }
     ];
-
     const PARABLES = [
       {
         title: 'O Semeador',
@@ -601,7 +646,6 @@
         example: 'Exemplo prático: alegrar-se quando alguém recebe a graça da conversão no fim da vida, sem medir a misericórdia de Deus com régua contábil.'
       }
     ];
-
     const GENEALOGIES = [
       {
         num: '1.',
@@ -632,7 +676,6 @@
         gospel: 'A estrutura em três blocos de 14 gerações destaca a plenitude dos tempos e a paternidade legal e protetora de São José.'
       }
     ];
-
     const DICTIONARY = [
       {
         word: 'Abba (אַבָּא)',
@@ -705,7 +748,6 @@
         passages: 'Dt 27,15 • 2Cor 1,20 • Ap 3,14'
       }
     ];
-
     const MUSEUM = [
       {
         name: 'Lamparina a Azeite',
@@ -798,7 +840,6 @@
         </svg>`
       }
     ];
-
     // Acessibilidade
     let fontSize = 16;
     const setFont = (v) => {
@@ -808,7 +849,6 @@
     document.getElementById('btn-font-inc').onclick = () => setFont(fontSize + 1);
     document.getElementById('btn-font-dec').onclick = () => setFont(fontSize - 1);
     document.getElementById('btn-font-reset').onclick = () => setFont(16);
-
     const setTheme = (cls, activeId) => {
       document.body.classList.remove('theme-dark', 'theme-contrast');
       if (cls) document.body.classList.add(cls);
@@ -824,7 +864,6 @@
     document.getElementById('btn-theme-light').onclick = () => setTheme('', 'btn-theme-light');
     document.getElementById('btn-theme-dark').onclick = () => setTheme('theme-dark', 'btn-theme-dark');
     document.getElementById('btn-theme-contrast').onclick = () => setTheme('theme-contrast', 'btn-theme-contrast');
-
     // TTS
     const speakText = (text) => {
       if (!('speechSynthesis' in window)) return;
@@ -844,7 +883,6 @@
       else window.speechSynthesis.pause();
     };
     document.getElementById('btn-tts-stop').onclick = () => window.speechSynthesis?.cancel();
-
     // Abas
     const tabs = document.querySelectorAll('[role="tab"]');
     tabs.forEach((tab) => {
@@ -859,7 +897,6 @@
         document.getElementById('tab-' + tab.dataset.tab).classList.remove('hidden');
       };
     });
-
     // Modal
     const modal = document.getElementById('vv-modal');
     const openModal = (badge, title, html) => {
@@ -873,7 +910,6 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     };
-
     // Livros
     const booksSections = document.getElementById('books-sections');
     const booksCount = document.getElementById('books-count');
@@ -882,17 +918,30 @@
     const categorySelect = document.getElementById('filter-category');
 
     const getBookDetail = (name, test, cat) => {
-      if (RICH_BOOK_DETAILS[name]) return RICH_BOOK_DETAILS[name];
+      const baseCat = CATEGORY_CONTEXT[cat] || {
+        context: 'Livro integrante do cânon católico, situado na história da Revelação e da Aliança.',
+        curiosities: 'Preservado pela tradição litúrgica e comunitária.',
+        terms: 'Termos originais em hebraico, aramaico ou grego.',
+        tip: 'Leia em oração conectando o texto à vida.'
+      };
+
+      if (RICH_BOOK_DETAILS[name]) {
+        return {
+          context: RICH_BOOK_DETAILS[name].context || EXTRA_BOOK_CONTEXTS[name] || baseCat.context,
+          summary: RICH_BOOK_DETAILS[name].summary,
+          curiosities: RICH_BOOK_DETAILS[name].curiosities,
+          terms: RICH_BOOK_DETAILS[name].terms,
+          tip: RICH_BOOK_DETAILS[name].tip
+        };
+      }
+
       const testLabel = test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento';
       return {
-        summary: `Livro de ${cat} do ${testLabel} na tradição da Bíblia Católica (${name}), integrando o testemunho da Aliança e da História da Salvação.`,
-        curiosities: test === 'AT'
-          ? 'No mundo antigo do Oriente Próximo, a memória oral, os pactos e a vida comunitária sustentavam a identidade do povo.'
-          : 'No século I, as comunidades cristãs copiavam e circulavam os textos em rolos e códices durante as assembleias litúrgicas.',
-        terms: test === 'AT'
-          ? '<strong>Torah / Tanakh</strong> — Tradição hebraica (e grego da Septuaginta para os deuterocanônicos).'
-          : '<strong>Koiné (Κοινή)</strong> — Grego comum do Mediterrâneo usado na pregação apostólica.',
-        tip: 'Leia um trecho curto em oração usando a Lectio Divina e relacione com o mistério de Cristo.'
+        context: EXTRA_BOOK_CONTEXTS[name] || baseCat.context,
+        summary: `Livro de ${cat} do ${testLabel} na Bíblia Católica (${name}). Apresenta o testemunho próprio dessa etapa da Revelação, articulando memória histórica, formação moral e esperança na ação de Deus.`,
+        curiosities: baseCat.curiosities,
+        terms: baseCat.terms,
+        tip: baseCat.tip
       };
     };
 
@@ -908,12 +957,16 @@
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/20 text-gold-dark dark:text-gold">${items.length} ${items.length === 1 ? 'livro' : 'livros'}</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            ${items.map(([name, test, cat]) => `
-              <button type="button" data-book="${name}" data-test="${test}" data-cat="${cat}" class="book-card vv-card vv-card-hover rounded-2xl p-4 text-left">
-                <div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold mb-1">${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}</div>
-                <div class="font-serif text-lg font-bold">${name}</div>
-              </button>
-            `).join('')}
+            ${items.map(([name, test, cat]) => {
+              const preview = getBookDetail(name, test, cat).context;
+              return `
+                <button type="button" data-book="${name}" data-test="${test}" data-cat="${cat}" class="book-card vv-card vv-card-hover rounded-2xl p-4 text-left flex flex-col gap-1.5">
+                  <div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold">${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}</div>
+                  <div class="font-serif text-lg font-bold">${name}</div>
+                  <p class="text-xs vv-muted line-clamp-2 leading-snug">${preview}</p>
+                </button>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
@@ -923,23 +976,18 @@
       const q = searchInput.value.trim().toLowerCase();
       const t = testamentSelect.value;
       const c = categorySelect.value;
-
       const filtered = BOOKS_BASE.filter(([name, test, cat]) =>
         (!q || name.toLowerCase().includes(q)) &&
         (t === 'todos' || test === t) &&
         (c === 'todas' || cat === c)
       );
-
       const atBooks = filtered.filter(([, test]) => test === 'AT');
       const ntBooks = filtered.filter(([, test]) => test === 'NT');
-
       booksCount.textContent = `Exibindo ${filtered.length} de 73 livros (AT: ${atBooks.length} • NT: ${ntBooks.length})`;
-
       if (!filtered.length) {
         booksSections.innerHTML = `<div class="vv-card rounded-2xl p-6 text-center vv-muted">Nenhum livro encontrado com esses filtros.</div>`;
         return;
       }
-
       const sectionsHtml = [];
       if (t === 'todos' || t === 'AT') {
         sectionsHtml.push(renderBooksGroup(
@@ -957,9 +1005,7 @@
           'border-navy dark:border-gold-light'
         ));
       }
-
       booksSections.innerHTML = sectionsHtml.join('');
-
       document.querySelectorAll('.book-card').forEach((btn) => {
         btn.onclick = () => {
           const name = btn.dataset.book;
@@ -967,9 +1013,12 @@
           const cat = btn.dataset.cat;
           const d = getBookDetail(name, test, cat);
           const badge = `${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}`;
-
           openModal(badge, name, `
             <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-cream/60 dark:bg-white/5 border border-gold/40">
+                <h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Contexto do Livro (Antes de Ler)</h4>
+                <p>${d.context}</p>
+              </div>
               <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
                 <h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Resumo Didático</h4>
                 <p>${d.summary}</p>
@@ -987,19 +1036,17 @@
                 <p class="vv-muted">${d.tip}</p>
               </div>
               <button type="button" id="btn-modal-tts" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light transition">
-                🔊 Ouvir resumo didático
+                🔊 Ouvir contexto e resumo didático
               </button>
             </div>
           `);
-
           const btnTts = document.getElementById('btn-modal-tts');
           if (btnTts) {
-            btnTts.onclick = () => speakText(`${name}. Resumo didático: ${d.summary} Curiosidades: ${d.curiosities}`);
+            btnTts.onclick = () => speakText(`${name}. Contexto: ${d.context} Resumo didático: ${d.summary} Curiosidades: ${d.curiosities}`);
           }
         };
       });
     };
-
     searchInput.oninput = renderBooks;
     testamentSelect.onchange = renderBooks;
     categorySelect.onchange = renderBooks;
@@ -1010,7 +1057,6 @@
       renderBooks();
     };
     renderBooks();
-
     // Conexões AT ↔ NT
     document.getElementById('connections-grid').innerHTML = CONNECTIONS.map((c) => `
       <article class="vv-card rounded-2xl p-6">
@@ -1023,7 +1069,6 @@
         <p class="text-sm vv-muted leading-relaxed">${c.desc}</p>
       </article>
     `).join('');
-
     // Parábolas detalhadas
     const parablesList = document.getElementById('parables-list');
     const parableDetail = document.getElementById('parable-detail');
@@ -1063,7 +1108,6 @@
     `).join('');
     document.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => renderParable(Number(b.dataset.p))));
     renderParable(0);
-
     // Genealogias
     document.getElementById('genealogy-timeline').innerHTML = GENEALOGIES.map((g) => `
       <article class="vv-card rounded-2xl p-6 border-l-4 border-l-gold">
@@ -1077,7 +1121,6 @@
         </p>
       </article>
     `).join('');
-
     // Dicionário Hebraico & Aramaico
     const dictList = document.getElementById('dictionary-list');
     const dictDetail = document.getElementById('dictionary-detail');
@@ -1109,7 +1152,6 @@
     `).join('');
     document.querySelectorAll('[data-d]').forEach((b) => (b.onclick = () => renderDict(Number(b.dataset.d))));
     renderDict(0);
-
     // Museu em 3D (SVG)
     const museumGrid = document.getElementById('museum-grid');
     museumGrid.innerHTML = MUSEUM.map((m, idx) => `
@@ -1138,7 +1180,6 @@
         `);
       };
     });
-
     // Pergunte ao Teólogo — fetch("/api/teologo") com loading, erro e fallback offline
     const OFFLINE_FALLBACK = [
       { keys: ['73', 'deuterocan', 'livros'], text: 'A Bíblia Católica tem 73 livros (46 no AT, incluindo os deuterocanônicos, e 27 no NT).' },
@@ -1146,7 +1187,6 @@
       { keys: ['parábola', 'alegoria'], text: 'Parábola foca em uma verdade central do Reino; alegoria mapeia múltiplos detalhes.' },
       { keys: ['abba', 'aramaico'], text: 'Abba expressa intimidade filial de "Pai", usada por Jesus em Getsêmani.' }
     ];
-
     const form = document.getElementById('theologian-form');
     const input = document.getElementById('theologian-input');
     const btnAsk = document.getElementById('btn-ask-theologian');
@@ -1154,14 +1194,12 @@
     const respBox = document.getElementById('theologian-response-container');
     const respBody = document.getElementById('theologian-response');
     const respSource = document.getElementById('theologian-source');
-
     document.querySelectorAll('.quick-q').forEach((btn) => {
       btn.onclick = () => {
         input.value = btn.textContent.trim();
         form.requestSubmit();
       };
     });
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const pergunta = input.value.trim();
@@ -1170,14 +1208,11 @@
         input.focus();
         return;
       }
-
       btnAsk.disabled = true;
       btnAsk.textContent = 'Consultando...';
       statusEl.textContent = 'Consultando /api/teologo...';
-
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
-
       try {
         const res = await fetch('/api/teologo', {
           method: 'POST',
@@ -1188,12 +1223,10 @@
           }),
           signal: controller.signal
         });
-
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.resposta) {
           throw new Error(data.error || `Erro HTTP ${res.status}`);
         }
-
         respSource.textContent = 'Online • /api/teologo (Gemini)';
         respBody.innerHTML = data.resposta
           .split(/\n{2,}/)
@@ -1207,7 +1240,6 @@
         const fallbackText = match
           ? match.text
           : `Fallback offline (${err.message || 'sem conexão com /api/teologo'}). Verifique a variável GEMINI_API_KEY e o redeploy na Vercel.`;
-
         respSource.textContent = 'Modo Offline (fallback local)';
         respBody.innerHTML = `<p>${fallbackText.replace(/</g, '&lt;')}</p>`;
         respBox.classList.remove('hidden');
@@ -1218,7 +1250,6 @@
         btnAsk.textContent = 'Enviar pergunta';
       }
     });
-
     document.getElementById('btn-listen-answer').onclick = () => {
       speakText(respBody.innerText);
     };
