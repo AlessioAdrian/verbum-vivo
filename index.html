@@ -198,6 +198,7 @@
         <button role="tab" data-tab="genealogias" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">🌿 Genealogias</button>
         <button role="tab" data-tab="dicionario" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">✡ Hebraico & Aramaico</button>
         <button role="tab" data-tab="museu" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">🏺 Museu de Jesus</button>
+        <button role="tab" data-tab="terco" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">📿 Santo Terço</button>
         <button role="tab" data-tab="teologo" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">✨ Pergunte ao Teólogo</button>
       </div>
     </nav>
@@ -362,6 +363,49 @@
       </div>
       <div id="museum-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
+    <!-- SEÇÃO: SANTO TERÇO GUIADO -->
+    <section id="tab-terco" role="tabpanel" class="tab-panel hidden fade-in">
+      <div class="mb-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Santo Terço Guiado</h2>
+        <p class="vv-muted text-sm sm:text-base max-w-3xl">
+          O aplicativo seleciona automaticamente o mistério do dia da semana. Clique em <strong>Ouvir Terço</strong> para acompanhar com narração automática e contagem das 10 Ave-Marias.
+        </p>
+      </div>
+
+      <div class="vv-card rounded-2xl p-5 sm:p-6 shadow-sm max-w-3xl mx-auto">
+        <!-- Seletor de Mistérios -->
+        <div class="flex flex-wrap justify-center gap-2 mb-6" role="tablist" aria-label="Escolha os mistérios">
+          <button type="button" data-terco="gozosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Gozosos</button>
+          <button type="button" data-terco="dolorosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Dolorosos</button>
+          <button type="button" data-terco="gloriosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Gloriosos</button>
+          <button type="button" data-terco="luminosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Luminosos</button>
+        </div>
+
+        <!-- Card de Meditação -->
+        <div class="p-5 rounded-2xl bg-parchment/70 dark:bg-white/5 border vv-border text-center space-y-3">
+          <span id="terco-badge" class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold-dark dark:text-gold text-xs font-bold uppercase tracking-wider"></span>
+          <h3 id="terco-titulo" class="font-serif text-xl sm:text-2xl font-bold"></h3>
+          <p id="terco-texto" class="text-sm sm:text-base vv-muted leading-relaxed max-w-xl mx-auto"></p>
+
+          <!-- Bolinhas da Dezena -->
+          <div id="terco-contas" class="flex justify-center flex-wrap gap-2 py-3" aria-label="Contagem das 10 Ave-Marias"></div>
+          <p id="terco-progresso" class="text-xs font-semibold vv-muted"></p>
+        </div>
+
+        <!-- Controles -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+          <button type="button" id="terco-prev" class="min-h-[46px] px-5 py-2.5 rounded-xl border vv-border font-semibold text-sm hover:border-gold transition">
+            ◀ Anterior
+          </button>
+          <button type="button" id="terco-play" class="min-h-[46px] px-6 py-2.5 rounded-xl bg-navy text-white hover:bg-navy-light font-semibold text-sm transition flex items-center gap-2">
+            🔊 Ouvir Terço
+          </button>
+          <button type="button" id="terco-next" class="min-h-[46px] px-5 py-2.5 rounded-xl border vv-border font-semibold text-sm hover:border-gold transition">
+            Próximo ▶
+          </button>
+        </div>
+      </div>
+    </section>
     <!-- SEÇÃO 8: PERGUNTE AO TEÓLOGO -->
     <section id="tab-teologo" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -484,7 +528,6 @@
         tip: 'Leia o Prólogo (Jo 1,1-18) e o capítulo 6 (Pão da Vida).'
       }
     };
-
     const CATEGORY_CONTEXT = {
       Pentateuco: {
         context: 'Primeira parte da Bíblia (Torá), que situa o leitor nas origens da criação, nas alianças de Deus e na caminhada do deserto rumo à Terra Prometida.',
@@ -535,7 +578,6 @@
         tip: 'Leia buscando esperança e perseverança, evitando leituras sensacionalistas.'
       }
     };
-
     const EXTRA_BOOK_CONTEXTS = {
       'Deuteronômio': 'Discursos de despedida de Moisés às portas da Terra Prometida, renovando a Aliança e o "Escuta, Israel" (Dt 6,4).',
       'Judite': 'Narrativa deuterocanônica de coragem e confiança em Deus diante de um cerco opressor, destacando a providência que salva os humildes.',
@@ -549,7 +591,6 @@
       'Hebreus': 'Meditação profunda sobre Jesus como Sumo Sacerdote definitivo da Nova Aliança, superando os sacrifícios antigos.',
       'Apocalipse': 'Visão litúrgica e profética do Cordeiro vitorioso que enxuga toda lágrima e renova todas as coisas.'
     };
-
     const BOOKS_BASE = [
       ['Gênesis','AT','Pentateuco'],['Êxodo','AT','Pentateuco'],['Levítico','AT','Pentateuco'],['Números','AT','Pentateuco'],['Deuteronômio','AT','Pentateuco'],
       ['Josué','AT','Históricos'],['Juízes','AT','Históricos'],['Rute','AT','Históricos'],['1 Samuel','AT','Históricos'],['2 Samuel','AT','Históricos'],
@@ -925,7 +966,6 @@
     const searchInput = document.getElementById('book-search');
     const testamentSelect = document.getElementById('filter-testament');
     const categorySelect = document.getElementById('filter-category');
-
     const getBookDetail = (name, test, cat) => {
       const baseCat = CATEGORY_CONTEXT[cat] || {
         context: 'Livro integrante do cânon católico, situado na história da Revelação e da Aliança.',
@@ -933,7 +973,6 @@
         terms: 'Termos originais em hebraico, aramaico ou grego.',
         tip: 'Leia em oração conectando o texto à vida.'
       };
-
       if (RICH_BOOK_DETAILS[name]) {
         return {
           context: RICH_BOOK_DETAILS[name].context || EXTRA_BOOK_CONTEXTS[name] || baseCat.context,
@@ -943,7 +982,6 @@
           tip: RICH_BOOK_DETAILS[name].tip
         };
       }
-
       const testLabel = test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento';
       return {
         context: EXTRA_BOOK_CONTEXTS[name] || baseCat.context,
@@ -953,7 +991,6 @@
         tip: baseCat.tip
       };
     };
-
     const renderBooksGroup = (title, subtitle, items, accentBorder) => {
       if (!items.length) return '';
       return `
@@ -980,7 +1017,6 @@
         </div>
       `;
     };
-
     const renderBooks = () => {
       const q = searchInput.value.trim().toLowerCase();
       const t = testamentSelect.value;
@@ -1262,6 +1298,123 @@
     document.getElementById('btn-listen-answer').onclick = () => {
       speakText(respBody.innerText);
     };
+
+    // Santo Terço Guiado
+    const MISTERIOS_TERCO = {
+      gozosos: [
+        { titulo: 'A Anunciação do Anjo a Maria', meditacao: 'Contemplamos o anúncio do Arcanjo Gabriel à Virgem Maria e o seu sim generoso.' },
+        { titulo: 'A Visitação de Maria a Isabel', meditacao: 'Contemplamos a caridade de Maria ao visitar sua prima Santa Isabel.' },
+        { titulo: 'O Nascimento de Jesus em Belém', meditacao: 'Contemplamos o nascimento do Filho de Deus na humildade da gruta de Belém.' },
+        { titulo: 'A Apresentação de Jesus no Templo', meditacao: 'Contemplamos Maria e José apresentando o Menino Jesus ao Senhor.' },
+        { titulo: 'O Encontro de Jesus no Templo', meditacao: 'Contemplamos a alegria de Maria e José ao reencontrarem Jesus entre os doutores.' }
+      ],
+      dolorosos: [
+        { titulo: 'A Agonia de Jesus no Horto', meditacao: 'Contemplamos a oração confiante de Jesus no Horto das Oliveiras.' },
+        { titulo: 'A Flagelação de Jesus', meditacao: 'Contemplamos Jesus suportando com paciência os açoites por amor a nós.' },
+        { titulo: 'A Coroação de Espinhos', meditacao: 'Contemplamos o Rei do Universo coroado de espinhos.' },
+        { titulo: 'Jesus Carregando a Cruz', meditacao: 'Contemplamos o caminho do Calvário onde Jesus abraça a cruz por nossa salvação.' },
+        { titulo: 'A Crucificação e Morte de Jesus', meditacao: 'Contemplamos a entrega suprema de Jesus na cruz.' }
+      ],
+      gloriosos: [
+        { titulo: 'A Ressurreição de Jesus', meditacao: 'Contemplamos a vitória de Cristo sobre a morte na manhã de Páscoa.' },
+        { titulo: 'A Ascensão de Jesus ao Céu', meditacao: 'Contemplamos Jesus subindo aos céus para nos preparar um lugar.' },
+        { titulo: 'A Vinda do Espírito Santo', meditacao: 'Contemplamos Pentecostes: o Espírito Santo desce sobre Maria e os Apóstolos.' },
+        { titulo: 'A Assunção de Maria ao Céu', meditacao: 'Contemplamos a Virgem Maria elevada em corpo e alma à glória celeste.' },
+        { titulo: 'A Coroação de Maria como Rainha', meditacao: 'Contemplamos Maria coroada como Rainha do Céu e da Terra.' }
+      ],
+      luminosos: [
+        { titulo: 'O Batismo de Jesus no Jordão', meditacao: 'Contemplamos o início da vida pública de Jesus no rio Jordão.' },
+        { titulo: 'As Bodas de Caná', meditacao: 'Contemplamos o primeiro sinal de Jesus pela intercessão de Maria.' },
+        { titulo: 'O Anúncio do Reino de Deus', meditacao: 'Contemplamos o chamado de Jesus à conversão e ao amor.' },
+        { titulo: 'A Transfiguração no Monte Tabor', meditacao: 'Contemplamos a glória divina de Jesus manifestada aos discípulos.' },
+        { titulo: 'A Instituição da Eucaristia', meditacao: 'Contemplamos o dom do Corpo e Sangue de Cristo na Última Ceia.' }
+      ]
+    };
+
+    const DIAS_MISTERIO = { 0: 'gloriosos', 1: 'gozosos', 2: 'dolorosos', 3: 'gloriosos', 4: 'luminosos', 5: 'dolorosos', 6: 'gozosos' };
+    let tercoTipo = DIAS_MISTERIO[new Date().getDay()];
+    let tercoIdx = 0;
+    let tercoConta = 0; // 0 = Meditação/Pai-Nosso, 1..10 = Ave-Marias
+    let tercoPlaying = false;
+
+    const tBadge = document.getElementById('terco-badge');
+    const tTitulo = document.getElementById('terco-titulo');
+    const tTexto = document.getElementById('terco-texto');
+    const tContas = document.getElementById('terco-contas');
+    const tProg = document.getElementById('terco-progresso');
+    const tPlayBtn = document.getElementById('terco-play');
+
+    const renderTerco = () => {
+      const m = MISTERIOS_TERCO[tercoTipo][tercoIdx];
+      const nome = tercoTipo.charAt(0).toUpperCase() + tercoTipo.slice(1);
+      tBadge.textContent = `${tercoIdx + 1}º Mistério • ${nome}`;
+      tTitulo.textContent = m.titulo;
+      tTexto.textContent = tercoConta === 0
+        ? `${m.meditacao} Reze 1 Pai-Nosso.`
+        : `Ave-Maria (${tercoConta} de 10): Ave Maria, cheia de graça, o Senhor é convosco...`;
+      tProg.textContent = tercoConta === 0 ? 'Meditação inicial e Pai-Nosso' : `${tercoConta}/10 Ave-Marias`;
+
+      tContas.innerHTML = Array.from({ length: 10 }, (_, i) => {
+        const ativa = i + 1 <= tercoConta;
+        return `<span class="w-4 h-4 rounded-full border-2 border-gold transition-transform ${ativa ? 'bg-gold scale-110' : 'bg-transparent'}"></span>`;
+      }).join('');
+
+      document.querySelectorAll('.terco-btn').forEach((b) => {
+        const isSel = b.dataset.terco === tercoTipo;
+        b.className = isSel
+          ? 'terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold bg-gold text-navy border border-gold transition'
+          : 'terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 hover:bg-gold/20 transition';
+      });
+    };
+
+    const falarPassoTerco = () => {
+      if (!tercoPlaying || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(tTexto.textContent);
+      u.lang = 'pt-BR';
+      u.rate = Number(document.getElementById('tts-rate').value || 1);
+      u.onend = () => {
+        if (!tercoPlaying) return;
+        if (tercoConta < 10) tercoConta++;
+        else { tercoConta = 0; tercoIdx = (tercoIdx + 1) % 5; }
+        renderTerco();
+        setTimeout(falarPassoTerco, 350);
+      };
+      window.speechSynthesis.speak(u);
+    };
+
+    tPlayBtn.onclick = () => {
+      tercoPlaying = !tercoPlaying;
+      tPlayBtn.textContent = tercoPlaying ? '⏸ Pausar' : '🔊 Ouvir Terço';
+      if (tercoPlaying) falarPassoTerco();
+      else window.speechSynthesis?.cancel();
+    };
+
+    document.getElementById('terco-next').onclick = () => {
+      if (tercoConta < 10) tercoConta++;
+      else { tercoConta = 0; tercoIdx = (tercoIdx + 1) % 5; }
+      renderTerco();
+      if (tercoPlaying) falarPassoTerco();
+    };
+
+    document.getElementById('terco-prev').onclick = () => {
+      if (tercoConta > 0) tercoConta--;
+      else { tercoIdx = (tercoIdx - 1 + 5) % 5; tercoConta = 10; }
+      renderTerco();
+      if (tercoPlaying) falarPassoTerco();
+    };
+
+    document.querySelectorAll('.terco-btn').forEach((btn) => {
+      btn.onclick = () => {
+        tercoTipo = btn.dataset.terco;
+        tercoIdx = 0;
+        tercoConta = 0;
+        renderTerco();
+        if (tercoPlaying) falarPassoTerco();
+      };
+    });
+
+    renderTerco();
   </script>
 </body>
 </html>
