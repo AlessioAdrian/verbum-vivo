@@ -166,10 +166,45 @@
           <option value="1.25" class="text-navy">1.25x</option>
           <option value="1.5" class="text-navy">1.5x</option>
         </select>
+        <button id="btn-voice-config" type="button" aria-expanded="false" aria-controls="voice-config-panel" class="min-h-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-gold hover:text-navy font-semibold transition flex items-center gap-1.5">
+          <span aria-hidden="true">🎙️</span> <span>Voz</span>
+        </button>
+      </div>
+    </div>
+    <!-- Painel de Opções de Voz -->
+    <div id="voice-config-panel" class="hidden border-t border-gold/30 bg-navy-light/95 text-white px-3 sm:px-6 py-3">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end text-xs sm:text-sm">
+        <div>
+          <label for="tts-voice-select" class="block text-[11px] uppercase tracking-wider text-gold-light font-semibold mb-1">Tipo de voz</label>
+          <select id="tts-voice-select" class="w-full min-h-[40px] rounded-lg bg-white/10 text-white border border-white/20 px-2.5 py-1.5">
+            <option value="auto" class="text-navy">Automática (melhor pt-BR)</option>
+          </select>
+        </div>
+        <div>
+          <label for="tts-gender" class="block text-[11px] uppercase tracking-wider text-gold-light font-semibold mb-1">Gênero preferido</label>
+          <select id="tts-gender" class="w-full min-h-[40px] rounded-lg bg-white/10 text-white border border-white/20 px-2.5 py-1.5">
+            <option value="any" class="text-navy">Qualquer / Padrão</option>
+            <option value="female" class="text-navy">Feminina</option>
+            <option value="male" class="text-navy">Masculina</option>
+          </select>
+        </div>
+        <div>
+          <label for="tts-pitch" class="block text-[11px] uppercase tracking-wider text-gold-light font-semibold mb-1">Tom (Pitch): <span id="tts-pitch-val">1.0</span></label>
+          <input id="tts-pitch" type="range" min="0.6" max="1.5" step="0.05" value="1" class="w-full accent-gold cursor-pointer" />
+        </div>
+        <div>
+          <label for="tts-volume" class="block text-[11px] uppercase tracking-wider text-gold-light font-semibold mb-1">Volume: <span id="tts-volume-val">100%</span></label>
+          <input id="tts-volume" type="range" min="0.2" max="1" step="0.05" value="1" class="w-full accent-gold cursor-pointer" />
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-voice-test" type="button" class="flex-1 min-h-[40px] px-3 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-light transition">Testar voz</button>
+          <button id="btn-voice-reset" type="button" class="min-h-[40px] px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 font-semibold transition">Padrão</button>
+        </div>
       </div>
     </div>
     <div id="tts-status" aria-live="polite" class="sr-only"></div>
   </div>
+
   <!-- Cabeçalho Principal -->
   <header class="vv-nav text-white pt-6 pb-4 px-4 sm:px-6 border-b-4 border-gold">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -203,6 +238,7 @@
       </div>
     </nav>
   </header>
+
   <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <!-- SEÇÃO 1: 73 LIVROS -->
     <section id="tab-livros" role="tabpanel" class="tab-panel fade-in">
@@ -250,6 +286,7 @@
       </div>
       <div id="books-sections" class="space-y-10"></div>
     </section>
+
     <!-- SEÇÃO 2: CONEXÕES AT ↔ NT -->
     <section id="tab-conexoes" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -260,6 +297,7 @@
       </div>
       <div id="connections-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
+
     <!-- SEÇÃO 3: PARÁBOLAS -->
     <section id="tab-parabolas" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -271,6 +309,7 @@
         <div id="parable-detail" class="lg:col-span-2 vv-card rounded-2xl p-6 shadow-sm"></div>
       </div>
     </section>
+
     <!-- SEÇÃO 4: COMO COMEÇAR -->
     <section id="tab-comecar" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -330,6 +369,7 @@
         </div>
       </div>
     </section>
+
     <!-- SEÇÃO 5: GENEALOGIAS -->
     <section id="tab-genealogias" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -340,6 +380,7 @@
       </div>
       <div id="genealogy-timeline" class="space-y-5"></div>
     </section>
+
     <!-- SEÇÃO 6: DICIONÁRIO -->
     <section id="tab-dicionario" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -353,6 +394,7 @@
         <div id="dictionary-detail" class="lg:col-span-2 vv-card rounded-2xl p-6 shadow-sm"></div>
       </div>
     </section>
+
     <!-- SEÇÃO 7: MUSEU -->
     <section id="tab-museu" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
@@ -363,37 +405,56 @@
       </div>
       <div id="museum-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
-    <!-- SEÇÃO: SANTO TERÇO GUIADO -->
+
+    <!-- SEÇÃO 8: SANTO TERÇO GUIADO -->
     <section id="tab-terco" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Santo Terço Guiado</h2>
         <p class="vv-muted text-sm sm:text-base max-w-3xl">
-          O aplicativo seleciona automaticamente o mistério do dia da semana. Clique em <strong>Ouvir Terço</strong> para acompanhar com narração automática e contagem das 10 Ave-Marias.
+          Inclui a <strong>Introdução</strong> (1 Creio, 1 Pai-Nosso, 3 Ave-Marias, 1 Glória ao Pai) e os <strong>5 Mistérios</strong> (cada um com Meditação, 1 Pai-Nosso, 10 Ave-Marias, 1 Glória ao Pai e 1 Jaculatório de Fátima).
         </p>
       </div>
 
-      <div class="vv-card rounded-2xl p-5 sm:p-6 shadow-sm max-w-3xl mx-auto">
-        <!-- Seletor de Mistérios -->
-        <div class="flex flex-wrap justify-center gap-2 mb-6" role="tablist" aria-label="Escolha os mistérios">
-          <button type="button" data-terco="gozosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Gozosos</button>
-          <button type="button" data-terco="dolorosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Dolorosos</button>
-          <button type="button" data-terco="gloriosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Gloriosos</button>
-          <button type="button" data-terco="luminosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Luminosos</button>
+      <div class="vv-card rounded-2xl p-5 sm:p-6 shadow-sm max-w-4xl mx-auto space-y-5">
+        <!-- Seletor de Mistérios + Modo -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Escolha os mistérios">
+            <button type="button" data-terco="gozosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Gozosos</button>
+            <button type="button" data-terco="dolorosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Dolorosos</button>
+            <button type="button" data-terco="gloriosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Gloriosos</button>
+            <button type="button" data-terco="luminosos" class="terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 transition">Luminosos</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <label class="flex items-center gap-1.5 cursor-pointer select-none px-3 py-2 rounded-xl border vv-border">
+              <input id="terco-auto-advance" type="checkbox" checked class="accent-gold" />
+              <span>Avanço automático</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer select-none px-3 py-2 rounded-xl border vv-border">
+              <input id="terco-show-all" type="checkbox" class="accent-gold" />
+              <span>Ver roteiro completo</span>
+            </label>
+          </div>
         </div>
 
-        <!-- Card de Meditação -->
-        <div class="p-5 rounded-2xl bg-parchment/70 dark:bg-white/5 border vv-border text-center space-y-3">
-          <span id="terco-badge" class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold-dark dark:text-gold text-xs font-bold uppercase tracking-wider"></span>
-          <h3 id="terco-titulo" class="font-serif text-xl sm:text-2xl font-bold"></h3>
-          <p id="terco-texto" class="text-sm sm:text-base vv-muted leading-relaxed max-w-xl mx-auto"></p>
+        <!-- Navegação Rápida por Etapa -->
+        <div id="terco-steps-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" aria-label="Etapas do Terço"></div>
 
-          <!-- Bolinhas da Dezena -->
-          <div id="terco-contas" class="flex justify-center flex-wrap gap-2 py-3" aria-label="Contagem das 10 Ave-Marias"></div>
+        <!-- Card Principal da Etapa Atual -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-parchment/70 dark:bg-white/5 border vv-border text-center space-y-3">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span id="terco-badge" class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold-dark dark:text-gold text-xs font-bold uppercase tracking-wider"></span>
+            <span id="terco-etapa-tag" class="inline-block px-3 py-1 rounded-full bg-navy/10 dark:bg-white/10 text-xs font-semibold vv-muted"></span>
+          </div>
+          <h3 id="terco-titulo" class="font-serif text-xl sm:text-2xl font-bold"></h3>
+          <p id="terco-texto" class="text-sm sm:text-base leading-relaxed max-w-2xl mx-auto whitespace-pre-line"></p>
+
+          <!-- Bolinhas da Dezena / 3 Ave-Marias -->
+          <div id="terco-contas" class="flex justify-center flex-wrap gap-2 pt-2" aria-label="Contagem das Ave-Marias"></div>
           <p id="terco-progresso" class="text-xs font-semibold vv-muted"></p>
         </div>
 
         <!-- Controles -->
-        <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+        <div class="flex flex-wrap items-center justify-center gap-3">
           <button type="button" id="terco-prev" class="min-h-[46px] px-5 py-2.5 rounded-xl border vv-border font-semibold text-sm hover:border-gold transition">
             ◀ Anterior
           </button>
@@ -404,9 +465,13 @@
             Próximo ▶
           </button>
         </div>
+
+        <!-- Roteiro Completo (opcional) -->
+        <div id="terco-roteiro-completo" class="hidden pt-4 border-t vv-border space-y-4 text-left text-sm"></div>
       </div>
     </section>
-    <!-- SEÇÃO 8: PERGUNTE AO TEÓLOGO -->
+
+    <!-- SEÇÃO 9: PERGUNTE AO TEÓLOGO -->
     <section id="tab-teologo" role="tabpanel" class="tab-panel hidden fade-in">
       <div class="mb-6">
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Pergunte ao Teólogo</h2>
@@ -445,10 +510,12 @@
       </div>
     </section>
   </main>
+
   <footer class="vv-nav text-white/80 py-6 px-4 text-center text-xs border-t border-gold/30 mt-10">
     <p class="font-serif text-sm text-gold-light mb-1">Verbum Vivo — Bíblia Católica Interativa</p>
     <p>Desenvolvido com acessibilidade, carinho e fidelidade às Escrituras e à Tradição Católica. By Aléssio Adrian Chiuratto</p>
   </footer>
+
   <!-- Modal -->
   <div id="vv-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-sm">
     <div class="vv-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border-2 border-gold/50">
@@ -462,6 +529,7 @@
       <div id="modal-body" class="p-5 sm:p-6 space-y-5 text-sm leading-relaxed"></div>
     </div>
   </div>
+
   <script>
     const RICH_BOOK_DETAILS = {
       'Gênesis': {
@@ -726,169 +794,56 @@
       }
     ];
     const DICTIONARY = [
-      {
-        word: 'Abba (אַבָּא)',
-        lang: 'Aramaico',
-        literal: 'Pai querido / Papai',
-        context: 'Linguagem afetiva e filial da família judaica no século I; ousadia de Jesus ao dirigir-se a Deus na oração.',
-        passages: 'Mc 14,36 • Rm 8,15 • Gl 4,6'
-      },
-      {
-        word: 'Shalom (שָׁלוֹם)',
-        lang: 'Hebraico',
-        literal: 'Integridade, plenitude, paz',
-        context: 'Saudação diária e bênção que envolve saúde, justiça, reconciliação e harmonia com Deus.',
-        passages: 'Nm 6,26 • Sl 29,11 • Jo 20,19'
-      },
-      {
-        word: 'Emanuel (עִמָּנוּאֵל)',
-        lang: 'Hebraico',
-        literal: 'Deus conosco',
-        context: 'Sinal profético em tempos de ameaça geopolítica a Judá, assumido por Mateus na encarnação de Jesus.',
-        passages: 'Is 7,14 • Mt 1,23'
-      },
-      {
-        word: 'Hesed (חֶסֶד)',
-        lang: 'Hebraico',
-        literal: 'Misericórdia fiel, amor leal',
-        context: 'Expressa o amor constante de Deus que mantém a Aliança mesmo quando o povo falha.',
-        passages: 'Sl 136 • Os 6,6 • Lc 1,50'
-      },
-      {
-        word: 'Ruah (רוּחַ)',
-        lang: 'Hebraico',
-        literal: 'Sopro, vento, espírito',
-        context: 'O hálito vivificador de Deus que paira sobre as águas da criação e anima os profetas.',
-        passages: 'Gn 1,2 • Ez 37,1-14 • Jo 3,8'
-      },
-      {
-        word: 'Maranatha (מָרָנָא תָא)',
-        lang: 'Aramaico',
-        literal: 'Vem, Senhor! / Nosso Senhor vem',
-        context: 'Jaculatória litúrgica das primeiras comunidades cristãs reunidas na fração do pão.',
-        passages: '1 Coríntios 16,22 • Ap 22,20'
-      },
-      {
-        word: 'Ephphatha (אֶתְפַּתַּח)',
-        lang: 'Aramaico',
-        literal: 'Abre-te!',
-        context: 'Palavra de cura pronunciada por Jesus sobre um surdo-mudo, preservada no Batismo católico.',
-        passages: 'Marcos 7,34'
-      },
-      {
-        word: 'Talitha kum (טַלִיתָא קוּם)',
-        lang: 'Aramaico',
-        literal: 'Menina, levanta-te!',
-        context: 'Expressão carinhosa de Jesus ao ressuscitar a filha de Jairo, ecoando o poder da vida sobre a morte.',
-        passages: 'Marcos 5,41'
-      },
-      {
-        word: 'Kadosh (קָדוֹשׁ)',
-        lang: 'Hebraico',
-        literal: 'Separado, consagrado, santo',
-        context: 'Define a transcendência absoluta de Deus e o chamado do povo à consagração.',
-        passages: 'Is 6,3 • Lv 19,2 • 1Pd 1,16'
-      },
-      {
-        word: 'Amen (אָמֵן)',
-        lang: 'Hebraico / Aramaico',
-        literal: 'Firme, verdadeiro, assim seja',
-        context: 'Resposta de fé da assembleia que sela a oração e a proclamação da verdade.',
-        passages: 'Dt 27,15 • 2Cor 1,20 • Ap 3,14'
-      }
+      { word: 'Abba (אַבָּא)', lang: 'Aramaico', literal: 'Pai querido / Papai', context: 'Linguagem afetiva e filial da família judaica no século I; ousadia de Jesus ao dirigir-se a Deus na oração.', passages: 'Mc 14,36 • Rm 8,15 • Gl 4,6' },
+      { word: 'Shalom (שָׁלוֹם)', lang: 'Hebraico', literal: 'Integridade, plenitude, paz', context: 'Saudação diária e bênção que envolve saúde, justiça, reconciliação e harmonia com Deus.', passages: 'Nm 6,26 • Sl 29,11 • Jo 20,19' },
+      { word: 'Emanuel (עִמָּנוּאֵל)', lang: 'Hebraico', literal: 'Deus conosco', context: 'Sinal profético em tempos de ameaça geopolítica a Judá, assumido por Mateus na encarnação de Jesus.', passages: 'Is 7,14 • Mt 1,23' },
+      { word: 'Hesed (חֶסֶד)', lang: 'Hebraico', literal: 'Misericórdia fiel, amor leal', context: 'Expressa o amor constante de Deus que mantém a Aliança mesmo quando o povo falha.', passages: 'Sl 136 • Os 6,6 • Lc 1,50' },
+      { word: 'Ruah (רוּחַ)', lang: 'Hebraico', literal: 'Sopro, vento, espírito', context: 'O hálito vivificador de Deus que paira sobre as águas da criação e anima os profetas.', passages: 'Gn 1,2 • Ez 37,1-14 • Jo 3,8' },
+      { word: 'Maranatha (מָרָנָא תָא)', lang: 'Aramaico', literal: 'Vem, Senhor! / Nosso Senhor vem', context: 'Jaculatória litúrgica das primeiras comunidades cristãs reunidas na fração do pão.', passages: '1 Coríntios 16,22 • Ap 22,20' },
+      { word: 'Ephphatha (אֶתְפַּתַּח)', lang: 'Aramaico', literal: 'Abre-te!', context: 'Palavra de cura pronunciada por Jesus sobre um surdo-mudo, preservada no Batismo católico.', passages: 'Marcos 7,34' },
+      { word: 'Talitha kum (טַלִיתָא קוּם)', lang: 'Aramaico', literal: 'Menina, levanta-te!', context: 'Expressão carinhosa de Jesus ao ressuscitar a filha de Jairo, ecoando o poder da vida sobre a morte.', passages: 'Marcos 5,41' },
+      { word: 'Kadosh (קָדוֹשׁ)', lang: 'Hebraico', literal: 'Separado, consagrado, santo', context: 'Define a transcendência absoluta de Deus e o chamado do povo à consagração.', passages: 'Is 6,3 • Lv 19,2 • 1Pd 1,16' },
+      { word: 'Amen (אָמֵן)', lang: 'Hebraico / Aramaico', literal: 'Firme, verdadeiro, assim seja', context: 'Resposta de fé da assembleia que sela a oração e a proclamação da verdade.', passages: 'Dt 27,15 • 2Cor 1,20 • Ap 3,14' }
     ];
     const MUSEUM = [
       {
-        name: 'Lamparina a Azeite',
-        passages: 'Mt 25,1-13 • Lc 15,8',
+        name: 'Lamparina a Azeite', passages: 'Mt 25,1-13 • Lc 15,8',
         history: 'Moldada em argila no século I, usava azeite de oliva e pavio de linho. Iluminava casas, escadas e vigílias noturnas.',
         spirituality: 'Símbolo da vigilância cristã e da fé alimentada pela oração e pela caridade.',
-        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
-          <defs>
-            <linearGradient id="lampClay" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2B46A"/><stop offset="60%" stop-color="#B87A3D"/><stop offset="100%" stop-color="#6E421B"/></linearGradient>
-            <radialGradient id="flameGlow" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="55%" stop-color="#FFD54F"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
-          </defs>
-          <ellipse cx="90" cy="104" rx="56" ry="9" fill="#142640" opacity="0.22"/>
-          <ellipse cx="145" cy="48" rx="22" ry="26" fill="url(#flameGlow)"/>
-          <path d="M145 20 C154 34, 155 46, 145 55 C135 46, 136 34, 145 20 Z" fill="#FFB300"/>
-          <path d="M36 66 C36 48, 66 42, 98 46 L138 48 L138 62 L106 78 C82 90, 36 86, 36 66 Z" fill="url(#lampClay)"/>
-          <ellipse cx="78" cy="58" rx="18" ry="6" fill="#4A2B12" opacity="0.55"/>
-          <path d="M36 64 C20 56, 22 40, 38 42" fill="none" stroke="#9E632B" stroke-width="7" stroke-linecap="round"/>
-        </svg>`
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true"><defs><linearGradient id="lampClay" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2B46A"/><stop offset="60%" stop-color="#B87A3D"/><stop offset="100%" stop-color="#6E421B"/></linearGradient><radialGradient id="flameGlow" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="55%" stop-color="#FFD54F"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient></defs><ellipse cx="90" cy="104" rx="56" ry="9" fill="#142640" opacity="0.22"/><ellipse cx="145" cy="48" rx="22" ry="26" fill="url(#flameGlow)"/><path d="M145 20 C154 34, 155 46, 145 55 C135 46, 136 34, 145 20 Z" fill="#FFB300"/><path d="M36 66 C36 48, 66 42, 98 46 L138 48 L138 62 L106 78 C82 90, 36 86, 36 66 Z" fill="url(#lampClay)"/><ellipse cx="78" cy="58" rx="18" ry="6" fill="#4A2B12" opacity="0.55"/><path d="M36 64 C20 56, 22 40, 38 42" fill="none" stroke="#9E632B" stroke-width="7" stroke-linecap="round"/></svg>`
       },
       {
-        name: 'Talha de Pedra (Purificação)',
-        passages: 'Jo 2,1-11 • Mc 7,3-4',
+        name: 'Talha de Pedra (Purificação)', passages: 'Jo 2,1-11 • Mc 7,3-4',
         history: 'Esculpidas em calcário local, as talhas não absorviam impureza ritual segundo a tradição judaica; cada uma comportava cerca de 80 a 120 litros.',
         spirituality: 'Em Caná, a água da purificação antiga torna-se o vinho novo da Aliança inaugurada por Jesus.',
-        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
-          <defs><linearGradient id="stone3d" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E7E1D5"/><stop offset="50%" stop-color="#BFB5A3"/><stop offset="100%" stop-color="#7B7162"/></linearGradient></defs>
-          <ellipse cx="90" cy="108" rx="44" ry="8" fill="#142640" opacity="0.22"/>
-          <path d="M62 24 H118 L112 36 C132 52, 134 86, 114 102 H66 C46 86, 48 52, 68 36 Z" fill="url(#stone3d)"/>
-          <ellipse cx="90" cy="24" rx="28" ry="7" fill="#D5CCBC" stroke="#8F8473" stroke-width="2"/>
-          <path d="M60 54 Q90 64 120 54" fill="none" stroke="#685F52" stroke-width="2.5" opacity="0.65"/>
-          <path d="M56 76 Q90 88 124 76" fill="none" stroke="#685F52" stroke-width="2.5" opacity="0.65"/>
-        </svg>`
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true"><defs><linearGradient id="stone3d" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E7E1D5"/><stop offset="50%" stop-color="#BFB5A3"/><stop offset="100%" stop-color="#7B7162"/></linearGradient></defs><ellipse cx="90" cy="108" rx="44" ry="8" fill="#142640" opacity="0.22"/><path d="M62 24 H118 L112 36 C132 52, 134 86, 114 102 H66 C46 86, 48 52, 68 36 Z" fill="url(#stone3d)"/><ellipse cx="90" cy="24" rx="28" ry="7" fill="#D5CCBC" stroke="#8F8473" stroke-width="2"/><path d="M60 54 Q90 64 120 54" fill="none" stroke="#685F52" stroke-width="2.5" opacity="0.65"/><path d="M56 76 Q90 88 124 76" fill="none" stroke="#685F52" stroke-width="2.5" opacity="0.65"/></svg>`
       },
       {
-        name: 'Denário Romano',
-        passages: 'Mt 22,19-21 • Mc 12,15-17',
+        name: 'Denário Romano', passages: 'Mt 22,19-21 • Mc 12,15-17',
         history: 'Moeda de prata equivalente ao salário diário de um trabalhador rural; trazia a efígie e a inscrição do imperador.',
         spirituality: 'Ensina a discernir esferas: pagar o que é justo na sociedade sem idolatrar o poder terreno.',
-        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
-          <defs><linearGradient id="silver3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5F7FA"/><stop offset="50%" stop-color="#B8C2CC"/><stop offset="100%" stop-color="#6C7785"/></linearGradient></defs>
-          <ellipse cx="90" cy="103" rx="46" ry="8" fill="#142640" opacity="0.22"/>
-          <ellipse cx="94" cy="64" rx="40" ry="36" fill="#687380"/>
-          <ellipse cx="88" cy="60" rx="40" ry="36" fill="url(#silver3d)" stroke="#DCE3EA" stroke-width="2"/>
-          <circle cx="88" cy="52" r="11" fill="#8C97A4"/>
-          <path d="M68 84 C72 68, 104 68, 108 84" fill="#8C97A4"/>
-        </svg>`
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true"><defs><linearGradient id="silver3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5F7FA"/><stop offset="50%" stop-color="#B8C2CC"/><stop offset="100%" stop-color="#6C7785"/></linearGradient></defs><ellipse cx="90" cy="103" rx="46" ry="8" fill="#142640" opacity="0.22"/><ellipse cx="94" cy="64" rx="40" ry="36" fill="#687380"/><ellipse cx="88" cy="60" rx="40" ry="36" fill="url(#silver3d)" stroke="#DCE3EA" stroke-width="2"/><circle cx="88" cy="52" r="11" fill="#8C97A4"/><path d="M68 84 C72 68, 104 68, 108 84" fill="#8C97A4"/></svg>`
       },
       {
-        name: 'Rolo da Torá / Escrituras',
-        passages: 'Lc 4,16-20 • At 17,11',
+        name: 'Rolo da Torá / Escrituras', passages: 'Lc 4,16-20 • At 17,11',
         history: 'Pergaminho costurado em colunas, enrolado em dois bastões de madeira, lido em voz alta nas sinagogas.',
         spirituality: 'Recorda a centralidade da Palavra proclamada na liturgia e acolhida com reverência.',
-        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
-          <defs>
-            <linearGradient id="scrollParch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF9E6"/><stop offset="100%" stop-color="#DFC896"/></linearGradient>
-            <linearGradient id="woodRod" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8D5524"/><stop offset="100%" stop-color="#4A270B"/></linearGradient>
-          </defs>
-          <ellipse cx="90" cy="104" rx="58" ry="8" fill="#142640" opacity="0.2"/>
-          <rect x="40" y="30" width="100" height="58" rx="4" fill="url(#scrollParch)"/>
-          <line x1="56" y1="44" x2="124" y2="44" stroke="#7A6542" stroke-width="2.5" stroke-dasharray="18 6"/>
-          <line x1="56" y1="58" x2="124" y2="58" stroke="#7A6542" stroke-width="2.5" stroke-dasharray="22 5"/>
-          <line x1="56" y1="72" x2="112" y2="72" stroke="#7A6542" stroke-width="2.5" stroke-dasharray="14 6"/>
-          <rect x="30" y="18" width="14" height="82" rx="6" fill="url(#woodRod)"/>
-          <rect x="136" y="18" width="14" height="82" rx="6" fill="url(#woodRod)"/>
-        </svg>`
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true"><defs><linearGradient id="scrollParch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF9E6"/><stop offset="100%" stop-color="#DFC896"/></linearGradient><linearGradient id="woodRod" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8D5524"/><stop offset="100%" stop-color="#4A270B"/></linearGradient></defs><ellipse cx="90" cy="104" rx="58" ry="8" fill="#142640" opacity="0.2"/><rect x="40" y="30" width="100" height="58" rx="4" fill="url(#scrollParch)"/><line x1="56" y1="44" x2="124" y2="44" stroke="#7A6542" stroke-width="2.5" stroke-dasharray="18 6"/><line x1="56" y1="58" x2="124" y2="58" stroke="#7A6542" stroke-width="2.5" stroke-dasharray="22 5"/><line x1="56" y1="72" x2="112" y2="72" stroke="#7A6542" stroke-width="2.5" stroke-dasharray="14 6"/><rect x="30" y="18" width="14" height="82" rx="6" fill="url(#woodRod)"/><rect x="136" y="18" width="14" height="82" rx="6" fill="url(#woodRod)"/></svg>`
       },
       {
-        name: 'Cajado do Pastor',
-        passages: 'Sl 23,4 • Jo 10,11-14',
+        name: 'Cajado do Pastor', passages: 'Sl 23,4 • Jo 10,11-14',
         history: 'Madeira resistente com curvatura superior, usada para apoiar caminhadas em encostas, afastar animais e guiar o rebanho.',
         spirituality: 'Imagem de Cristo, o Bom Pastor, cuja autoridade é serviço, proteção e ternura.',
-        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
-          <defs><linearGradient id="staffWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C48B4B"/><stop offset="100%" stop-color="#5E3714"/></linearGradient></defs>
-          <ellipse cx="96" cy="107" rx="28" ry="6" fill="#142640" opacity="0.22"/>
-          <path d="M92 104 L92 34 C92 18, 124 18, 124 34 C124 44, 114 48, 108 44" fill="none" stroke="url(#staffWood)" stroke-width="11" stroke-linecap="round"/>
-          <circle cx="108" cy="44" r="4" fill="#E2C478"/>
-        </svg>`
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true"><defs><linearGradient id="staffWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C48B4B"/><stop offset="100%" stop-color="#5E3714"/></linearGradient></defs><ellipse cx="96" cy="107" rx="28" ry="6" fill="#142640" opacity="0.22"/><path d="M92 104 L92 34 C92 18, 124 18, 124 34 C124 44, 114 48, 108 44" fill="none" stroke="url(#staffWood)" stroke-width="11" stroke-linecap="round"/><circle cx="108" cy="44" r="4" fill="#E2C478"/></svg>`
       },
       {
-        name: 'Sandália de Couro',
-        passages: 'Mc 6,9 • Lc 15,22 • Ef 6,15',
+        name: 'Sandália de Couro', passages: 'Mc 6,9 • Lc 15,22 • Ef 6,15',
         history: 'Sola de couro curtido presa por tiras; no Oriente antigo, lavar os pés do hóspede era gesto de acolhida e serviço.',
         spirituality: 'Expressa a prontidão missionária para anunciar o Evangelho da paz e a dignidade do discípulo.',
-        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true">
-          <defs><linearGradient id="leather3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A66734"/><stop offset="100%" stop-color="#4A2810"/></linearGradient></defs>
-          <ellipse cx="92" cy="101" rx="54" ry="9" fill="#142640" opacity="0.22"/>
-          <path d="M36 74 C40 92, 128 96, 146 76 C152 68, 134 56, 98 58 C66 60, 32 58, 36 74 Z" fill="url(#leather3d)"/>
-          <path d="M58 67 Q78 36 104 65" fill="none" stroke="#C49A3A" stroke-width="6" stroke-linecap="round"/>
-          <path d="M98 66 Q116 44 134 69" fill="none" stroke="#C49A3A" stroke-width="5" stroke-linecap="round"/>
-        </svg>`
+        svg: `<svg viewBox="0 0 180 120" class="w-40 h-28" aria-hidden="true"><defs><linearGradient id="leather3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A66734"/><stop offset="100%" stop-color="#4A2810"/></linearGradient></defs><ellipse cx="92" cy="101" rx="54" ry="9" fill="#142640" opacity="0.22"/><path d="M36 74 C40 92, 128 96, 146 76 C152 68, 134 56, 98 58 C66 60, 32 58, 36 74 Z" fill="url(#leather3d)"/><path d="M58 67 Q78 36 104 65" fill="none" stroke="#C49A3A" stroke-width="6" stroke-linecap="round"/><path d="M98 66 Q116 44 134 69" fill="none" stroke="#C49A3A" stroke-width="5" stroke-linecap="round"/></svg>`
       }
     ];
+
     // Acessibilidade
     let fontSize = 16;
     const setFont = (v) => {
@@ -913,15 +868,115 @@
     document.getElementById('btn-theme-light').onclick = () => setTheme('', 'btn-theme-light');
     document.getElementById('btn-theme-dark').onclick = () => setTheme('theme-dark', 'btn-theme-dark');
     document.getElementById('btn-theme-contrast').onclick = () => setTheme('theme-contrast', 'btn-theme-contrast');
-    // TTS
-    const speakText = (text) => {
+
+    // Configuração avançada de Voz (TTS)
+    const voiceSelect = document.getElementById('tts-voice-select');
+    const genderSelect = document.getElementById('tts-gender');
+    const pitchRange = document.getElementById('tts-pitch');
+    const volumeRange = document.getElementById('tts-volume');
+    const pitchVal = document.getElementById('tts-pitch-val');
+    const volumeVal = document.getElementById('tts-volume-val');
+    const voicePanel = document.getElementById('voice-config-panel');
+    const btnVoiceConfig = document.getElementById('btn-voice-config');
+
+    const FEMALE_HINTS = ['maria', 'luciana', 'camila', 'francisca', 'vitoria', 'vitória', 'helena', 'fernanda', 'google português do brasil', 'microsoft francisca', 'microsoft leticia', 'female', 'woman'];
+    const MALE_HINTS = ['daniel', 'felipe', 'ricardo', 'antonio', 'antônio', 'jorge', 'rafael', 'microsoft antonio', 'male', 'man'];
+    let availableVoices = [];
+
+    const guessGender = (voice) => {
+      const n = (voice.name || '').toLowerCase();
+      if (FEMALE_HINTS.some((h) => n.includes(h))) return 'female';
+      if (MALE_HINTS.some((h) => n.includes(h))) return 'male';
+      return 'unknown';
+    };
+
+    const populateVoices = () => {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const ptVoices = availableVoices.filter((v) => (v.lang || '').toLowerCase().startsWith('pt'));
+      const list = ptVoices.length ? ptVoices : availableVoices;
+      const prev = voiceSelect.value;
+      voiceSelect.innerHTML = '<option value="auto" class="text-navy">Automática (melhor pt-BR)</option>';
+      list.forEach((v, idx) => {
+        const g = guessGender(v);
+        const tag = g === 'female' ? ' • Feminina' : g === 'male' ? ' • Masculina' : '';
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.className = 'text-navy';
+        opt.textContent = `${v.name} (${v.lang}${tag})`;
+        opt.dataset.idx = String(idx);
+        voiceSelect.appendChild(opt);
+      });
+      if (prev && [...voiceSelect.options].some((o) => o.value === prev)) {
+        voiceSelect.value = prev;
+      }
+    };
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    btnVoiceConfig.onclick = () => {
+      const open = voicePanel.classList.toggle('hidden') === false;
+      btnVoiceConfig.setAttribute('aria-expanded', String(open));
+    };
+
+    pitchRange.oninput = () => { pitchVal.textContent = Number(pitchRange.value).toFixed(2); };
+    volumeRange.oninput = () => { volumeVal.textContent = Math.round(Number(volumeRange.value) * 100) + '%'; };
+
+    document.getElementById('btn-voice-reset').onclick = () => {
+      voiceSelect.value = 'auto';
+      genderSelect.value = 'any';
+      pitchRange.value = '1';
+      volumeRange.value = '1';
+      document.getElementById('tts-rate').value = '1';
+      pitchVal.textContent = '1.00';
+      volumeVal.textContent = '100%';
+    };
+
+    const pickVoice = () => {
+      if (!availableVoices.length && 'speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if (!availableVoices.length) return null;
+      if (voiceSelect.value !== 'auto') {
+        const exact = availableVoices.find((v) => v.name === voiceSelect.value);
+        if (exact) return exact;
+      }
+      const ptVoices = availableVoices.filter((v) => (v.lang || '').toLowerCase().startsWith('pt'));
+      const pool = ptVoices.length ? ptVoices : availableVoices;
+      const desiredGender = genderSelect.value;
+      if (desiredGender !== 'any') {
+        const matched = pool.find((v) => guessGender(v) === desiredGender);
+        if (matched) return matched;
+      }
+      return pool[0] || null;
+    };
+
+    const speakText = (text, onEndCallback) => {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'pt-BR';
+      const chosen = pickVoice();
+      if (chosen) u.voice = chosen;
+      u.lang = chosen?.lang || 'pt-BR';
       u.rate = Number(document.getElementById('tts-rate').value || 1);
+      let pitch = Number(pitchRange.value || 1);
+      if (voiceSelect.value === 'auto' && genderSelect.value !== 'any' && chosen && guessGender(chosen) === 'unknown') {
+        pitch = genderSelect.value === 'female' ? Math.min(1.5, pitch + 0.18) : Math.max(0.6, pitch - 0.16);
+      }
+      u.pitch = pitch;
+      u.volume = Number(volumeRange.value || 1);
+      if (typeof onEndCallback === 'function') u.onend = onEndCallback;
       window.speechSynthesis.speak(u);
     };
+
+    document.getElementById('btn-voice-test').onclick = () => {
+      const genderLabel = genderSelect.value === 'female' ? 'feminina' : genderSelect.value === 'male' ? 'masculina' : 'padrão';
+      speakText(`Teste de voz ${genderLabel} no Verbum Vivo. Que a paz de Cristo esteja convosco.`);
+    };
+
     document.getElementById('btn-tts-play').onclick = () => {
       const panel = document.querySelector('.tab-panel:not(.hidden)');
       if (panel) speakText(panel.innerText);
@@ -931,7 +986,12 @@
       if (window.speechSynthesis.paused) window.speechSynthesis.resume();
       else window.speechSynthesis.pause();
     };
-    document.getElementById('btn-tts-stop').onclick = () => window.speechSynthesis?.cancel();
+    document.getElementById('btn-tts-stop').onclick = () => {
+      tercoPlaying = false;
+      if (typeof tPlayBtn !== 'undefined') tPlayBtn.textContent = '🔊 Ouvir Terço';
+      window.speechSynthesis?.cancel();
+    };
+
     // Abas
     const tabs = document.querySelectorAll('[role="tab"]');
     tabs.forEach((tab) => {
@@ -947,6 +1007,7 @@
         tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       };
     });
+
     // Modal
     const modal = document.getElementById('vv-modal');
     const openModal = (badge, title, html) => {
@@ -960,6 +1021,7 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     };
+
     // Livros
     const booksSections = document.getElementById('books-sections');
     const booksCount = document.getElementById('books-count');
@@ -967,265 +1029,84 @@
     const testamentSelect = document.getElementById('filter-testament');
     const categorySelect = document.getElementById('filter-category');
     const getBookDetail = (name, test, cat) => {
-      const baseCat = CATEGORY_CONTEXT[cat] || {
-        context: 'Livro integrante do cânon católico, situado na história da Revelação e da Aliança.',
-        curiosities: 'Preservado pela tradição litúrgica e comunitária.',
-        terms: 'Termos originais em hebraico, aramaico ou grego.',
-        tip: 'Leia em oração conectando o texto à vida.'
-      };
+      const baseCat = CATEGORY_CONTEXT[cat] || { context: 'Livro integrante do cânon católico.', curiosities: 'Preservado pela tradição litúrgica.', terms: 'Termos originais.', tip: 'Leia em oração.' };
       if (RICH_BOOK_DETAILS[name]) {
-        return {
-          context: RICH_BOOK_DETAILS[name].context || EXTRA_BOOK_CONTEXTS[name] || baseCat.context,
-          summary: RICH_BOOK_DETAILS[name].summary,
-          curiosities: RICH_BOOK_DETAILS[name].curiosities,
-          terms: RICH_BOOK_DETAILS[name].terms,
-          tip: RICH_BOOK_DETAILS[name].tip
-        };
+        return { context: RICH_BOOK_DETAILS[name].context || EXTRA_BOOK_CONTEXTS[name] || baseCat.context, summary: RICH_BOOK_DETAILS[name].summary, curiosities: RICH_BOOK_DETAILS[name].curiosities, terms: RICH_BOOK_DETAILS[name].terms, tip: RICH_BOOK_DETAILS[name].tip };
       }
       const testLabel = test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento';
-      return {
-        context: EXTRA_BOOK_CONTEXTS[name] || baseCat.context,
-        summary: `Livro de ${cat} do ${testLabel} na Bíblia Católica (${name}). Apresenta o testemunho próprio dessa etapa da Revelação, articulando memória histórica, formação moral e esperança na ação de Deus.`,
-        curiosities: baseCat.curiosities,
-        terms: baseCat.terms,
-        tip: baseCat.tip
-      };
+      return { context: EXTRA_BOOK_CONTEXTS[name] || baseCat.context, summary: `Livro de ${cat} do ${testLabel} na Bíblia Católica (${name}).`, curiosities: baseCat.curiosities, terms: baseCat.terms, tip: baseCat.tip };
     };
     const renderBooksGroup = (title, subtitle, items, accentBorder) => {
       if (!items.length) return '';
-      return `
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-end justify-between gap-2 pb-2 border-b-2 ${accentBorder}">
-            <div>
-              <h3 class="font-serif text-xl sm:text-2xl font-bold">${title}</h3>
-              <p class="text-xs sm:text-sm vv-muted">${subtitle}</p>
-            </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/20 text-gold-dark dark:text-gold">${items.length} ${items.length === 1 ? 'livro' : 'livros'}</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
-            ${items.map(([name, test, cat]) => {
-              const preview = getBookDetail(name, test, cat).context;
-              return `
-                <button type="button" data-book="${name}" data-test="${test}" data-cat="${cat}" class="book-card vv-card vv-card-hover rounded-2xl p-4 sm:p-4 min-h-[88px] text-left flex flex-col gap-1.5 w-full">
-                  <div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold">${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}</div>
-                  <div class="font-serif text-lg font-bold">${name}</div>
-                  <p class="text-xs vv-muted line-clamp-2 leading-snug">${preview}</p>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
+      return `<div class="space-y-4"><div class="flex flex-wrap items-end justify-between gap-2 pb-2 border-b-2 ${accentBorder}"><div><h3 class="font-serif text-xl sm:text-2xl font-bold">${title}</h3><p class="text-xs sm:text-sm vv-muted">${subtitle}</p></div><span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/20 text-gold-dark dark:text-gold">${items.length} ${items.length === 1 ? 'livro' : 'livros'}</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">${items.map(([name, test, cat]) => `<button type="button" data-book="${name}" data-test="${test}" data-cat="${cat}" class="book-card vv-card vv-card-hover rounded-2xl p-4 min-h-[88px] text-left flex flex-col gap-1.5 w-full"><div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold">${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}</div><div class="font-serif text-lg font-bold">${name}</div><p class="text-xs vv-muted line-clamp-2 leading-snug">${getBookDetail(name, test, cat).context}</p></button>`).join('')}</div></div>`;
     };
     const renderBooks = () => {
       const q = searchInput.value.trim().toLowerCase();
       const t = testamentSelect.value;
       const c = categorySelect.value;
-      const filtered = BOOKS_BASE.filter(([name, test, cat]) =>
-        (!q || name.toLowerCase().includes(q)) &&
-        (t === 'todos' || test === t) &&
-        (c === 'todas' || cat === c)
-      );
+      const filtered = BOOKS_BASE.filter(([name, test, cat]) => (!q || name.toLowerCase().includes(q)) && (t === 'todos' || test === t) && (c === 'todas' || cat === c));
       const atBooks = filtered.filter(([, test]) => test === 'AT');
       const ntBooks = filtered.filter(([, test]) => test === 'NT');
       booksCount.textContent = `Exibindo ${filtered.length} de 73 livros (AT: ${atBooks.length} • NT: ${ntBooks.length})`;
-      if (!filtered.length) {
-        booksSections.innerHTML = `<div class="vv-card rounded-2xl p-6 text-center vv-muted">Nenhum livro encontrado com esses filtros.</div>`;
-        return;
-      }
+      if (!filtered.length) { booksSections.innerHTML = `<div class="vv-card rounded-2xl p-6 text-center vv-muted">Nenhum livro encontrado com esses filtros.</div>`; return; }
       const sectionsHtml = [];
-      if (t === 'todos' || t === 'AT') {
-        sectionsHtml.push(renderBooksGroup(
-          'Antigo Testamento',
-          'Pentateuco, Históricos (incluindo deuterocanônicos), Sapienciais e Proféticos.',
-          atBooks,
-          'border-gold'
-        ));
-      }
-      if (t === 'todos' || t === 'NT') {
-        sectionsHtml.push(renderBooksGroup(
-          'Novo Testamento',
-          'Evangelhos, Atos dos Apóstolos, Cartas Apostólicas e Apocalipse.',
-          ntBooks,
-          'border-navy dark:border-gold-light'
-        ));
-      }
+      if (t === 'todos' || t === 'AT') sectionsHtml.push(renderBooksGroup('Antigo Testamento', 'Pentateuco, Históricos (incluindo deuterocanônicos), Sapienciais e Proféticos.', atBooks, 'border-gold'));
+      if (t === 'todos' || t === 'NT') sectionsHtml.push(renderBooksGroup('Novo Testamento', 'Evangelhos, Atos dos Apóstolos, Cartas Apostólicas e Apocalipse.', ntBooks, 'border-navy dark:border-gold-light'));
       booksSections.innerHTML = sectionsHtml.join('');
       document.querySelectorAll('.book-card').forEach((btn) => {
         btn.onclick = () => {
-          const name = btn.dataset.book;
-          const test = btn.dataset.test;
-          const cat = btn.dataset.cat;
-          const d = getBookDetail(name, test, cat);
-          const badge = `${test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${cat}`;
-          openModal(badge, name, `
+          const d = getBookDetail(btn.dataset.book, btn.dataset.test, btn.dataset.cat);
+          openModal(`${btn.dataset.test === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'} • ${btn.dataset.cat}`, btn.dataset.book, `
             <div class="space-y-4">
-              <div class="p-4 rounded-xl bg-cream/60 dark:bg-white/5 border border-gold/40">
-                <h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Contexto do Livro (Antes de Ler)</h4>
-                <p>${d.context}</p>
-              </div>
-              <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
-                <h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Resumo Didático</h4>
-                <p>${d.summary}</p>
-              </div>
-              <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
-                <h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Curiosidades da Vida naquela Época</h4>
-                <p>${d.curiosities}</p>
-              </div>
-              <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
-                <h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Significados em Hebraico / Aramaico / Grego</h4>
-                <p>${d.terms}</p>
-              </div>
-              <div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5">
-                <h4 class="font-serif text-base font-bold mb-1">Dica de Leitura</h4>
-                <p class="vv-muted">${d.tip}</p>
-              </div>
-              <button type="button" id="btn-modal-tts" class="w-full sm:w-auto min-h-[46px] px-5 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition">
-                🔊 Ouvir contexto e resumo didático
-              </button>
+              <div class="p-4 rounded-xl bg-cream/60 dark:bg-white/5 border border-gold/40"><h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Contexto do Livro</h4><p>${d.context}</p></div>
+              <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border"><h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Resumo Didático</h4><p>${d.summary}</p></div>
+              <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border"><h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Curiosidades</h4><p>${d.curiosities}</p></div>
+              <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border"><h4 class="font-serif text-base font-bold text-gold-dark dark:text-gold mb-1">Línguas Originais</h4><p>${d.terms}</p></div>
+              <div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5"><h4 class="font-serif text-base font-bold mb-1">Dica de Leitura</h4><p class="vv-muted">${d.tip}</p></div>
             </div>
           `);
-          const btnTts = document.getElementById('btn-modal-tts');
-          if (btnTts) {
-            btnTts.onclick = () => speakText(`${name}. Contexto: ${d.context} Resumo didático: ${d.summary} Curiosidades: ${d.curiosities}`);
-          }
         };
       });
     };
-    searchInput.oninput = renderBooks;
-    testamentSelect.onchange = renderBooks;
-    categorySelect.onchange = renderBooks;
-    document.getElementById('btn-reset-filters').onclick = () => {
-      searchInput.value = '';
-      testamentSelect.value = 'todos';
-      categorySelect.value = 'todas';
-      renderBooks();
-    };
+    searchInput.oninput = renderBooks; testamentSelect.onchange = renderBooks; categorySelect.onchange = renderBooks;
+    document.getElementById('btn-reset-filters').onclick = () => { searchInput.value = ''; testamentSelect.value = 'todos'; categorySelect.value = 'todas'; renderBooks(); };
     renderBooks();
-    // Conexões AT ↔ NT
-    document.getElementById('connections-grid').innerHTML = CONNECTIONS.map((c) => `
-      <article class="vv-card rounded-2xl p-6">
-        <h3 class="font-serif text-xl font-bold text-gold-dark dark:text-gold mb-2">${c.title}</h3>
-        <div class="flex flex-wrap items-center gap-2 text-xs mb-3">
-          <span class="font-semibold vv-muted">AT: ${c.at}</span>
-          <span class="vv-muted">↔</span>
-          <span class="px-2.5 py-0.5 rounded-md bg-parchment dark:bg-white/10 border vv-border font-semibold text-gold-dark dark:text-gold-light">NT: ${c.nt}</span>
-        </div>
-        <p class="text-sm vv-muted leading-relaxed">${c.desc}</p>
-      </article>
-    `).join('');
-    // Parábolas detalhadas
+
+    document.getElementById('connections-grid').innerHTML = CONNECTIONS.map((c) => `<article class="vv-card rounded-2xl p-6"><h3 class="font-serif text-xl font-bold text-gold-dark dark:text-gold mb-2">${c.title}</h3><div class="flex flex-wrap items-center gap-2 text-xs mb-3"><span class="font-semibold vv-muted">AT: ${c.at}</span><span class="vv-muted">↔</span><span class="px-2.5 py-0.5 rounded-md bg-parchment dark:bg-white/10 border vv-border font-semibold text-gold-dark dark:text-gold-light">NT: ${c.nt}</span></div><p class="text-sm vv-muted leading-relaxed">${c.desc}</p></article>`).join('');
+
     const parablesList = document.getElementById('parables-list');
     const parableDetail = document.getElementById('parable-detail');
     const renderParable = (i) => {
       const p = PARABLES[i];
-      parableDetail.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
-          <div>
-            <span class="text-xs font-bold uppercase text-gold-dark dark:text-gold">${p.ref}</span>
-            <h3 class="font-serif text-2xl font-bold mt-1">${p.title}</h3>
-          </div>
-          <button type="button" id="btn-parable-tts" class="w-full sm:w-auto min-h-[42px] text-xs sm:text-sm px-4 py-2 rounded-xl border border-gold hover:bg-gold hover:text-navy font-medium transition">🔊 Ouvir parábola</button>
-        </div>
-        <div class="space-y-4 text-sm leading-relaxed">
-          <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
-            <h4 class="font-bold text-gold-dark dark:text-gold mb-1">Contexto Histórico</h4>
-            <p>${p.context}</p>
-          </div>
-          <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
-            <h4 class="font-bold text-gold-dark dark:text-gold mb-1">Entendimento Teológico</h4>
-            <p>${p.meaning}</p>
-          </div>
-          <div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5">
-            <h4 class="font-bold mb-1">Exemplo Prático</h4>
-            <p class="vv-muted">${p.example}</p>
-          </div>
-        </div>
-      `;
-      document.getElementById('btn-parable-tts').onclick = () =>
-        speakText(`${p.title}. Contexto: ${p.context} Significado: ${p.meaning} ${p.example}`);
+      parableDetail.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4"><div><span class="text-xs font-bold uppercase text-gold-dark dark:text-gold">${p.ref}</span><h3 class="font-serif text-2xl font-bold mt-1">${p.title}</h3></div><button type="button" id="btn-parable-tts" class="w-full sm:w-auto min-h-[42px] text-xs sm:text-sm px-4 py-2 rounded-xl border border-gold hover:bg-gold hover:text-navy font-medium transition">🔊 Ouvir parábola</button></div><div class="space-y-4 text-sm leading-relaxed"><div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border"><h4 class="font-bold text-gold-dark dark:text-gold mb-1">Contexto Histórico</h4><p>${p.context}</p></div><div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border"><h4 class="font-bold text-gold-dark dark:text-gold mb-1">Entendimento Teológico</h4><p>${p.meaning}</p></div><div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5"><h4 class="font-bold mb-1">Exemplo Prático</h4><p class="vv-muted">${p.example}</p></div></div>`;
+      document.getElementById('btn-parable-tts').onclick = () => speakText(`${p.title}. Contexto: ${p.context} Significado: ${p.meaning} ${p.example}`);
     };
-    parablesList.innerHTML = PARABLES.map((p, i) => `
-      <button type="button" data-p="${i}" class="w-full min-h-[52px] vv-card vv-card-hover rounded-xl p-4 text-left">
-        <div class="font-semibold text-sm sm:text-base">${p.title}</div>
-        <div class="text-xs vv-muted mt-0.5">${p.ref}</div>
-      </button>
-    `).join('');
+    parablesList.innerHTML = PARABLES.map((p, i) => `<button type="button" data-p="${i}" class="w-full min-h-[52px] vv-card vv-card-hover rounded-xl p-4 text-left"><div class="font-semibold text-sm sm:text-base">${p.title}</div><div class="text-xs vv-muted mt-0.5">${p.ref}</div></button>`).join('');
     document.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => renderParable(Number(b.dataset.p))));
     renderParable(0);
-    // Genealogias
-    document.getElementById('genealogy-timeline').innerHTML = GENEALOGIES.map((g) => `
-      <article class="vv-card rounded-2xl p-6 border-l-4 border-l-gold">
-        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
-          <h3 class="font-serif text-xl sm:text-2xl font-bold">${g.num} ${g.title}</h3>
-          <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-parchment dark:bg-white/10 border vv-border text-gold-dark dark:text-gold-light">${g.ref}</span>
-        </div>
-        <p class="text-sm vv-muted mb-3">${g.summary}</p>
-        <p class="text-sm leading-relaxed">
-          <strong class="font-bold">Significado para o Evangelho:</strong> ${g.gospel}
-        </p>
-      </article>
-    `).join('');
-    // Dicionário Hebraico & Aramaico
+
+    document.getElementById('genealogy-timeline').innerHTML = GENEALOGIES.map((g) => `<article class="vv-card rounded-2xl p-6 border-l-4 border-l-gold"><div class="flex flex-wrap items-start justify-between gap-2 mb-2"><h3 class="font-serif text-xl sm:text-2xl font-bold">${g.num} ${g.title}</h3><span class="px-3 py-1 rounded-lg text-xs font-semibold bg-parchment dark:bg-white/10 border vv-border text-gold-dark dark:text-gold-light">${g.ref}</span></div><p class="text-sm vv-muted mb-3">${g.summary}</p><p class="text-sm leading-relaxed"><strong class="font-bold">Significado para o Evangelho:</strong> ${g.gospel}</p></article>`).join('');
+
     const dictList = document.getElementById('dictionary-list');
     const dictDetail = document.getElementById('dictionary-detail');
     const renderDict = (i) => {
       const item = DICTIONARY[i];
-      dictDetail.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-bold uppercase text-gold-dark dark:text-gold">${item.lang}</span>
-          <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-parchment dark:bg-white/10 border vv-border">${item.passages}</span>
-        </div>
-        <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-4">${item.word}</h3>
-        <div class="space-y-4 text-sm leading-relaxed">
-          <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
-            <h4 class="font-bold text-gold-dark dark:text-gold mb-1">Significado Literal</h4>
-            <p>${item.literal}</p>
-          </div>
-          <div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5">
-            <h4 class="font-bold mb-1">Contexto Histórico e Teológico</h4>
-            <p class="vv-muted">${item.context}</p>
-          </div>
-        </div>
-      `;
+      dictDetail.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-2"><span class="text-xs font-bold uppercase text-gold-dark dark:text-gold">${item.lang}</span><span class="px-3 py-1 rounded-lg text-xs font-semibold bg-parchment dark:bg-white/10 border vv-border">${item.passages}</span></div><h3 class="font-serif text-2xl sm:text-3xl font-bold mb-4">${item.word}</h3><div class="space-y-4 text-sm leading-relaxed"><div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border"><h4 class="font-bold text-gold-dark dark:text-gold mb-1">Significado Literal</h4><p>${item.literal}</p></div><div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5"><h4 class="font-bold mb-1">Contexto Histórico e Teológico</h4><p class="vv-muted">${item.context}</p></div></div>`;
     };
-    dictList.innerHTML = DICTIONARY.map((d, i) => `
-      <button type="button" data-d="${i}" class="min-h-[52px] vv-card vv-card-hover rounded-xl px-4 py-3 text-left w-full">
-        <div class="font-semibold text-sm">${d.word}</div>
-        <div class="text-[11px] vv-muted">${d.lang}</div>
-      </button>
-    `).join('');
+    dictList.innerHTML = DICTIONARY.map((d, i) => `<button type="button" data-d="${i}" class="min-h-[52px] vv-card vv-card-hover rounded-xl px-4 py-3 text-left w-full"><div class="font-semibold text-sm">${d.word}</div><div class="text-[11px] vv-muted">${d.lang}</div></button>`).join('');
     document.querySelectorAll('[data-d]').forEach((b) => (b.onclick = () => renderDict(Number(b.dataset.d))));
     renderDict(0);
-    // Museu em 3D (SVG)
+
     const museumGrid = document.getElementById('museum-grid');
-    museumGrid.innerHTML = MUSEUM.map((m, idx) => `
-      <button type="button" data-m="${idx}" class="museum-item vv-card vv-card-hover rounded-2xl overflow-hidden text-left flex flex-col w-full">
-        <div class="museum-3d-stage h-36 flex items-center justify-center border-b vv-border">${m.svg}</div>
-        <div class="p-4 flex-1">
-          <div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold mb-1">${m.passages}</div>
-          <h3 class="font-serif text-lg font-bold mb-1">${m.name}</h3>
-          <p class="text-xs vv-muted line-clamp-2">${m.history}</p>
-        </div>
-      </button>
-    `).join('');
+    museumGrid.innerHTML = MUSEUM.map((m, idx) => `<button type="button" data-m="${idx}" class="museum-item vv-card vv-card-hover rounded-2xl overflow-hidden text-left flex flex-col w-full"><div class="museum-3d-stage h-36 flex items-center justify-center border-b vv-border">${m.svg}</div><div class="p-4 flex-1"><div class="text-[11px] font-bold uppercase text-gold-dark dark:text-gold mb-1">${m.passages}</div><h3 class="font-serif text-lg font-bold mb-1">${m.name}</h3><p class="text-xs vv-muted line-clamp-2">${m.history}</p></div></button>`).join('');
     document.querySelectorAll('.museum-item').forEach((el) => {
       el.onclick = () => {
         const m = MUSEUM[Number(el.dataset.m)];
-        openModal(`Museu 3D • ${m.passages}`, m.name, `
-          <div class="museum-3d-stage rounded-xl p-5 flex items-center justify-center border vv-border">${m.svg}</div>
-          <div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border">
-            <h4 class="font-bold text-gold-dark dark:text-gold mb-1">Contexto Histórico</h4>
-            <p>${m.history}</p>
-          </div>
-          <div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5">
-            <h4 class="font-bold mb-1">Sentido Espiritual</h4>
-            <p class="vv-muted">${m.spirituality}</p>
-          </div>
-        `);
+        openModal(`Museu 3D • ${m.passages}`, m.name, `<div class="museum-3d-stage rounded-xl p-5 flex items-center justify-center border vv-border">${m.svg}</div><div class="p-4 rounded-xl bg-parchment/70 dark:bg-white/5 border vv-border"><h4 class="font-bold text-gold-dark dark:text-gold mb-1">Contexto Histórico</h4><p>${m.history}</p></div><div class="p-4 rounded-xl border-l-4 border-l-gold bg-white/50 dark:bg-white/5"><h4 class="font-bold mb-1">Sentido Espiritual</h4><p class="vv-muted">${m.spirituality}</p></div>`);
       };
     });
-    // Pergunte ao Teólogo — fetch("/api/teologo") com loading, erro e fallback offline
+
+    // Pergunte ao Teólogo
     const OFFLINE_FALLBACK = [
       { keys: ['73', 'deuterocan', 'livros'], text: 'A Bíblia Católica tem 73 livros (46 no AT, incluindo os deuterocanônicos, e 27 no NT).' },
       { keys: ['rafael', 'tobias'], text: 'Em Tobias, Rafael ("Deus cura") simboliza a providência protetora de Deus.' },
@@ -1239,125 +1120,155 @@
     const respBox = document.getElementById('theologian-response-container');
     const respBody = document.getElementById('theologian-response');
     const respSource = document.getElementById('theologian-source');
-    document.querySelectorAll('.quick-q').forEach((btn) => {
-      btn.onclick = () => {
-        input.value = btn.textContent.trim();
-        form.requestSubmit();
-      };
-    });
+    document.querySelectorAll('.quick-q').forEach((btn) => { btn.onclick = () => { input.value = btn.textContent.trim(); form.requestSubmit(); }; });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const pergunta = input.value.trim();
-      if (!pergunta) {
-        statusEl.textContent = 'Digite uma pergunta antes de enviar.';
-        input.focus();
-        return;
-      }
-      btnAsk.disabled = true;
-      btnAsk.textContent = 'Consultando...';
-      statusEl.textContent = 'Consultando /api/teologo...';
+      if (!pergunta) { statusEl.textContent = 'Digite uma pergunta antes de enviar.'; input.focus(); return; }
+      btnAsk.disabled = true; btnAsk.textContent = 'Consultando...'; statusEl.textContent = 'Consultando /api/teologo...';
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
       try {
-        const res = await fetch('/api/teologo', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            pergunta,
-            contexto: 'Verbum Vivo — Bíblia Católica Interativa (73 livros, Catecismo e Tradição)'
-          }),
-          signal: controller.signal
-        });
+        const res = await fetch('/api/teologo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pergunta, contexto: 'Verbum Vivo — Bíblia Católica Interativa' }), signal: controller.signal });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.resposta) {
-          throw new Error(data.error || `Erro HTTP ${res.status}`);
-        }
+        if (!res.ok || !data.resposta) throw new Error(data.error || `Erro HTTP ${res.status}`);
         respSource.textContent = 'Online • /api/teologo (Gemini)';
-        respBody.innerHTML = data.resposta
-          .split(/\n{2,}/)
-          .map((p) => `<p>${p.replace(/</g, '&lt;').replace(/\n/g, '<br>')}</p>`)
-          .join('');
-        respBox.classList.remove('hidden');
-        statusEl.textContent = 'Resposta recebida.';
+        respBody.innerHTML = data.resposta.split(/\n{2,}/).map((p) => `<p>${p.replace(/</g, '&lt;').replace(/\n/g, '<br>')}</p>`).join('');
+        respBox.classList.remove('hidden'); statusEl.textContent = 'Resposta recebida.';
       } catch (err) {
         const q = pergunta.toLowerCase();
         const match = OFFLINE_FALLBACK.find((item) => item.keys.some((k) => q.includes(k)));
-        const fallbackText = match
-          ? match.text
-          : `Fallback offline (${err.message || 'sem conexão com /api/teologo'}). Verifique a variável GEMINI_API_KEY e o redeploy na Vercel.`;
+        const fallbackText = match ? match.text : `Fallback offline (${err.message || 'sem conexão com /api/teologo'}).`;
         respSource.textContent = 'Modo Offline (fallback local)';
         respBody.innerHTML = `<p>${fallbackText.replace(/</g, '&lt;')}</p>`;
-        respBox.classList.remove('hidden');
-        statusEl.textContent = 'Exibindo resposta local de contingência.';
-      } finally {
-        clearTimeout(timer);
-        btnAsk.disabled = false;
-        btnAsk.textContent = 'Enviar pergunta';
-      }
+        respBox.classList.remove('hidden'); statusEl.textContent = 'Exibindo resposta local de contingência.';
+      } finally { clearTimeout(timer); btnAsk.disabled = false; btnAsk.textContent = 'Enviar pergunta'; }
     });
-    document.getElementById('btn-listen-answer').onclick = () => {
-      speakText(respBody.innerText);
+    document.getElementById('btn-listen-answer').onclick = () => speakText(respBody.innerText);
+
+    // Santo Terço Guiado Completo (Introdução + 5 Mistérios)
+    const ORACOES = {
+      creio: 'Creio em Deus Pai todo-poderoso, Criador do céu e da terra, e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo; na santa Igreja Católica; na comunhão dos santos; na remissão dos pecados; na ressurreição da carne; na vida eterna. Amém.',
+      paiNosso: 'Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.',
+      aveMaria: 'Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.',
+      gloria: 'Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
+      jaculatorio: 'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem da Vossa misericórdia.'
     };
 
-    // Santo Terço Guiado
     const MISTERIOS_TERCO = {
       gozosos: [
-        { titulo: 'A Anunciação do Anjo a Maria', meditacao: 'Contemplamos o anúncio do Arcanjo Gabriel à Virgem Maria e o seu sim generoso.' },
-        { titulo: 'A Visitação de Maria a Isabel', meditacao: 'Contemplamos a caridade de Maria ao visitar sua prima Santa Isabel.' },
+        { titulo: 'A Anunciação do Anjo a Maria', meditacao: 'Contemplamos o anúncio do Arcanjo Gabriel à Virgem Maria e o seu sim generoso à vontade de Deus.' },
+        { titulo: 'A Visitação de Maria a Isabel', meditacao: 'Contemplamos a caridade de Maria ao visitar sua prima Santa Isabel e o cântico do Magnificat.' },
         { titulo: 'O Nascimento de Jesus em Belém', meditacao: 'Contemplamos o nascimento do Filho de Deus na humildade da gruta de Belém.' },
-        { titulo: 'A Apresentação de Jesus no Templo', meditacao: 'Contemplamos Maria e José apresentando o Menino Jesus ao Senhor.' },
+        { titulo: 'A Apresentação de Jesus no Templo', meditacao: 'Contemplamos Maria e José apresentando o Menino Jesus ao Senhor conforme a Lei.' },
         { titulo: 'O Encontro de Jesus no Templo', meditacao: 'Contemplamos a alegria de Maria e José ao reencontrarem Jesus entre os doutores.' }
       ],
       dolorosos: [
-        { titulo: 'A Agonia de Jesus no Horto', meditacao: 'Contemplamos a oração confiante de Jesus no Horto das Oliveiras.' },
-        { titulo: 'A Flagelação de Jesus', meditacao: 'Contemplamos Jesus suportando com paciência os açoites por amor a nós.' },
-        { titulo: 'A Coroação de Espinhos', meditacao: 'Contemplamos o Rei do Universo coroado de espinhos.' },
-        { titulo: 'Jesus Carregando a Cruz', meditacao: 'Contemplamos o caminho do Calvário onde Jesus abraça a cruz por nossa salvação.' },
-        { titulo: 'A Crucificação e Morte de Jesus', meditacao: 'Contemplamos a entrega suprema de Jesus na cruz.' }
+        { titulo: 'A Agonia de Jesus no Horto', meditacao: 'Contemplamos a oração confiante e o suor de sangue de Jesus no Horto das Oliveiras.' },
+        { titulo: 'A Flagelação de Jesus', meditacao: 'Contemplamos Jesus suportando com paciência os açoites por amor à nossa salvação.' },
+        { titulo: 'A Coroação de Espinhos', meditacao: 'Contemplamos o Rei do Universo coroado de espinhos e escarnecido.' },
+        { titulo: 'Jesus Carregando a Cruz', meditacao: 'Contemplamos o caminho do Calvário onde Jesus abraça a cruz por nós.' },
+        { titulo: 'A Crucificação e Morte de Jesus', meditacao: 'Contemplamos a entrega suprema de Jesus na cruz e o dom de Maria como nossa Mãe.' }
       ],
       gloriosos: [
-        { titulo: 'A Ressurreição de Jesus', meditacao: 'Contemplamos a vitória de Cristo sobre a morte na manhã de Páscoa.' },
-        { titulo: 'A Ascensão de Jesus ao Céu', meditacao: 'Contemplamos Jesus subindo aos céus para nos preparar um lugar.' },
+        { titulo: 'A Ressurreição de Jesus', meditacao: 'Contemplamos a vitória de Cristo sobre o pecado e a morte na manhã de Páscoa.' },
+        { titulo: 'A Ascensão de Jesus ao Céu', meditacao: 'Contemplamos Jesus subindo aos céus para nos preparar um lugar junto ao Pai.' },
         { titulo: 'A Vinda do Espírito Santo', meditacao: 'Contemplamos Pentecostes: o Espírito Santo desce sobre Maria e os Apóstolos.' },
         { titulo: 'A Assunção de Maria ao Céu', meditacao: 'Contemplamos a Virgem Maria elevada em corpo e alma à glória celeste.' },
         { titulo: 'A Coroação de Maria como Rainha', meditacao: 'Contemplamos Maria coroada como Rainha do Céu e da Terra.' }
       ],
       luminosos: [
-        { titulo: 'O Batismo de Jesus no Jordão', meditacao: 'Contemplamos o início da vida pública de Jesus no rio Jordão.' },
-        { titulo: 'As Bodas de Caná', meditacao: 'Contemplamos o primeiro sinal de Jesus pela intercessão de Maria.' },
-        { titulo: 'O Anúncio do Reino de Deus', meditacao: 'Contemplamos o chamado de Jesus à conversão e ao amor.' },
+        { titulo: 'O Batismo de Jesus no Jordão', meditacao: 'Contemplamos o início da vida pública de Jesus e a voz do Pai no rio Jordão.' },
+        { titulo: 'As Bodas de Caná', meditacao: 'Contemplamos o primeiro sinal de Jesus por intercessão de Maria: "Fazei tudo o que Ele vos disser".' },
+        { titulo: 'O Anúncio do Reino de Deus', meditacao: 'Contemplamos o chamado de Jesus à conversão, às bem-aventuranças e ao perdão.' },
         { titulo: 'A Transfiguração no Monte Tabor', meditacao: 'Contemplamos a glória divina de Jesus manifestada aos discípulos.' },
         { titulo: 'A Instituição da Eucaristia', meditacao: 'Contemplamos o dom do Corpo e Sangue de Cristo na Última Ceia.' }
       ]
     };
 
+    const buildTercoSteps = (tipo) => {
+      const steps = [
+        { grupo: 'Introdução', tag: '1/6 • Creio', titulo: 'Creio (1x)', texto: ORACOES.creio, beads: 0, beadLabel: 'Introdução — Creio' },
+        { grupo: 'Introdução', tag: '2/6 • Pai-Nosso', titulo: 'Pai-Nosso (1x)', texto: ORACOES.paiNosso, beads: 0, beadLabel: 'Introdução — Pai-Nosso' },
+        { grupo: 'Introdução', tag: '3/6 • Ave-Maria (1/3)', titulo: '1ª Ave-Maria das 3 da Introdução', texto: ORACOES.aveMaria, beads: 3, activeBead: 1, beadLabel: '1/3 Ave-Marias' },
+        { grupo: 'Introdução', tag: '4/6 • Ave-Maria (2/3)', titulo: '2ª Ave-Maria das 3 da Introdução', texto: ORACOES.aveMaria, beads: 3, activeBead: 2, beadLabel: '2/3 Ave-Marias' },
+        { grupo: 'Introdução', tag: '5/6 • Ave-Maria (3/3)', titulo: '3ª Ave-Maria das 3 da Introdução', texto: ORACOES.aveMaria, beads: 3, activeBead: 3, beadLabel: '3/3 Ave-Marias' },
+        { grupo: 'Introdução', tag: '6/6 • Glória', titulo: 'Glória ao Pai (1x)', texto: ORACOES.gloria, beads: 0, beadLabel: 'Introdução — Glória ao Pai' }
+      ];
+
+      MISTERIOS_TERCO[tipo].forEach((m, mIdx) => {
+        const prefix = `${mIdx + 1}º Mistério`;
+        steps.push({ grupo: prefix, tag: 'Meditação', titulo: `${prefix}: ${m.titulo}`, texto: m.meditacao, beads: 0, beadLabel: 'Meditação do Mistério' });
+        steps.push({ grupo: prefix, tag: 'Pai-Nosso (1x)', titulo: `${prefix} — Pai-Nosso`, texto: ORACOES.paiNosso, beads: 0, beadLabel: '1 Pai-Nosso' });
+        for (let a = 1; a <= 10; a++) {
+          steps.push({ grupo: prefix, tag: `Ave-Maria (${a}/10)`, titulo: `${prefix} — ${a}ª Ave-Maria`, texto: ORACOES.aveMaria, beads: 10, activeBead: a, beadLabel: `${a}/10 Ave-Marias` });
+        }
+        steps.push({ grupo: prefix, tag: 'Glória (1x)', titulo: `${prefix} — Glória ao Pai`, texto: ORACOES.gloria, beads: 0, beadLabel: '1 Glória ao Pai' });
+        steps.push({ grupo: prefix, tag: 'Jaculatório (1x)', titulo: `${prefix} — Jaculatório de Fátima`, texto: ORACOES.jaculatorio, beads: 0, beadLabel: '1 Jaculatório' });
+      });
+      return steps;
+    };
+
     const DIAS_MISTERIO = { 0: 'gloriosos', 1: 'gozosos', 2: 'dolorosos', 3: 'gloriosos', 4: 'luminosos', 5: 'dolorosos', 6: 'gozosos' };
     let tercoTipo = DIAS_MISTERIO[new Date().getDay()];
-    let tercoIdx = 0;
-    let tercoConta = 0; // 0 = Meditação/Pai-Nosso, 1..10 = Ave-Marias
+    let tercoSteps = buildTercoSteps(tercoTipo);
+    let tercoStepIdx = 0;
     let tercoPlaying = false;
 
     const tBadge = document.getElementById('terco-badge');
+    const tTag = document.getElementById('terco-etapa-tag');
     const tTitulo = document.getElementById('terco-titulo');
     const tTexto = document.getElementById('terco-texto');
     const tContas = document.getElementById('terco-contas');
     const tProg = document.getElementById('terco-progresso');
     const tPlayBtn = document.getElementById('terco-play');
+    const tStepsBar = document.getElementById('terco-steps-bar');
+    const tRoteiro = document.getElementById('terco-roteiro-completo');
+    const tAutoAdv = document.getElementById('terco-auto-advance');
+    const tShowAll = document.getElementById('terco-show-all');
+
+    const renderRoteiroCompleto = () => {
+      const mysteriesHtml = MISTERIOS_TERCO[tercoTipo].map((m, idx) => `
+        <div class="p-4 rounded-xl border vv-border bg-parchment/40 dark:bg-white/5 space-y-2">
+          <h5 class="font-serif font-bold text-base text-gold-dark dark:text-gold">${idx + 1}º Mistério: ${m.titulo}</h5>
+          <p><strong>Meditação:</strong> ${m.meditacao}</p>
+          <p><strong>1 Pai-Nosso:</strong> ${ORACOES.paiNosso}</p>
+          <p><strong>10 Ave-Marias:</strong> ${ORACOES.aveMaria}</p>
+          <p><strong>1 Glória ao Pai:</strong> ${ORACOES.gloria}</p>
+          <p><strong>1 Jaculatório:</strong> ${ORACOES.jaculatorio}</p>
+        </div>
+      `).join('');
+
+      tRoteiro.innerHTML = `
+        <h4 class="font-serif text-lg font-bold">Roteiro Completo — Mistérios ${tercoTipo.charAt(0).toUpperCase() + tercoTipo.slice(1)}</h4>
+        <div class="p-4 rounded-xl border vv-border bg-parchment/40 dark:bg-white/5 space-y-2">
+          <h5 class="font-serif font-bold text-base text-gold-dark dark:text-gold">Introdução</h5>
+          <p><strong>1 Creio:</strong> ${ORACOES.creio}</p>
+          <p><strong>1 Pai-Nosso:</strong> ${ORACOES.paiNosso}</p>
+          <p><strong>3 Ave-Marias:</strong> ${ORACOES.aveMaria}</p>
+          <p><strong>1 Glória ao Pai:</strong> ${ORACOES.gloria}</p>
+        </div>
+        ${mysteriesHtml}
+      `;
+    };
 
     const renderTerco = () => {
-      const m = MISTERIOS_TERCO[tercoTipo][tercoIdx];
+      const s = tercoSteps[tercoStepIdx];
       const nome = tercoTipo.charAt(0).toUpperCase() + tercoTipo.slice(1);
-      tBadge.textContent = `${tercoIdx + 1}º Mistério • ${nome}`;
-      tTitulo.textContent = m.titulo;
-      tTexto.textContent = tercoConta === 0
-        ? `${m.meditacao} Reze 1 Pai-Nosso.`
-        : `Ave-Maria (${tercoConta} de 10): Ave Maria, cheia de graça, o Senhor é convosco...`;
-      tProg.textContent = tercoConta === 0 ? 'Meditação inicial e Pai-Nosso' : `${tercoConta}/10 Ave-Marias`;
+      tBadge.textContent = `${s.grupo} • ${nome}`;
+      tTag.textContent = s.tag;
+      tTitulo.textContent = s.titulo;
+      tTexto.textContent = s.texto;
+      tProg.textContent = `${s.beadLabel} — Passo ${tercoStepIdx + 1} de ${tercoSteps.length}`;
 
-      tContas.innerHTML = Array.from({ length: 10 }, (_, i) => {
-        const ativa = i + 1 <= tercoConta;
-        return `<span class="w-4 h-4 rounded-full border-2 border-gold transition-transform ${ativa ? 'bg-gold scale-110' : 'bg-transparent'}"></span>`;
-      }).join('');
+      if (s.beads > 0) {
+        tContas.innerHTML = Array.from({ length: s.beads }, (_, i) => {
+          const ativa = i + 1 <= (s.activeBead || 0);
+          return `<span class="w-4 h-4 rounded-full border-2 border-gold transition-transform ${ativa ? 'bg-gold scale-110' : 'bg-transparent'}"></span>`;
+        }).join('');
+      } else {
+        tContas.innerHTML = '';
+      }
 
       document.querySelectorAll('.terco-btn').forEach((b) => {
         const isSel = b.dataset.terco === tercoTipo;
@@ -1365,22 +1276,42 @@
           ? 'terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold bg-gold text-navy border border-gold transition'
           : 'terco-btn min-h-[42px] px-4 py-2 rounded-full text-sm font-semibold border border-gold/60 hover:bg-gold/20 transition';
       });
+
+      const groups = ['Introdução', '1º Mistério', '2º Mistério', '3º Mistério', '4º Mistério', '5º Mistério'];
+      tStepsBar.innerHTML = groups.map((g) => {
+        const firstIdx = tercoSteps.findIndex((st) => st.grupo === g);
+        const active = s.grupo === g;
+        return `<button type="button" data-step-group="${firstIdx}" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition ${active ? 'bg-navy text-white border-navy' : 'border-gold/50 hover:bg-gold/20'}">${g}</button>`;
+      }).join('');
+      document.querySelectorAll('[data-step-group]').forEach((b) => {
+        b.onclick = () => {
+          tercoStepIdx = Number(b.dataset.stepGroup);
+          renderTerco();
+          if (tercoPlaying) falarPassoTerco();
+        };
+      });
+
+      if (!tRoteiro.classList.contains('hidden')) renderRoteiroCompleto();
     };
 
     const falarPassoTerco = () => {
       if (!tercoPlaying || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(tTexto.textContent);
-      u.lang = 'pt-BR';
-      u.rate = Number(document.getElementById('tts-rate').value || 1);
-      u.onend = () => {
-        if (!tercoPlaying) return;
-        if (tercoConta < 10) tercoConta++;
-        else { tercoConta = 0; tercoIdx = (tercoIdx + 1) % 5; }
-        renderTerco();
-        setTimeout(falarPassoTerco, 350);
-      };
-      window.speechSynthesis.speak(u);
+      const s = tercoSteps[tercoStepIdx];
+      speakText(`${s.titulo}. ${s.texto}`, () => {
+        if (!tercoPlaying || !tAutoAdv.checked) {
+          tercoPlaying = false;
+          tPlayBtn.textContent = '🔊 Ouvir Terço';
+          return;
+        }
+        if (tercoStepIdx + 1 < tercoSteps.length) {
+          tercoStepIdx++;
+          renderTerco();
+          setTimeout(falarPassoTerco, 350);
+        } else {
+          tercoPlaying = false;
+          tPlayBtn.textContent = '🔊 Ouvir Terço';
+        }
+      });
     };
 
     tPlayBtn.onclick = () => {
@@ -1391,15 +1322,13 @@
     };
 
     document.getElementById('terco-next').onclick = () => {
-      if (tercoConta < 10) tercoConta++;
-      else { tercoConta = 0; tercoIdx = (tercoIdx + 1) % 5; }
+      tercoStepIdx = (tercoStepIdx + 1) % tercoSteps.length;
       renderTerco();
       if (tercoPlaying) falarPassoTerco();
     };
 
     document.getElementById('terco-prev').onclick = () => {
-      if (tercoConta > 0) tercoConta--;
-      else { tercoIdx = (tercoIdx - 1 + 5) % 5; tercoConta = 10; }
+      tercoStepIdx = (tercoStepIdx - 1 + tercoSteps.length) % tercoSteps.length;
       renderTerco();
       if (tercoPlaying) falarPassoTerco();
     };
@@ -1407,12 +1336,21 @@
     document.querySelectorAll('.terco-btn').forEach((btn) => {
       btn.onclick = () => {
         tercoTipo = btn.dataset.terco;
-        tercoIdx = 0;
-        tercoConta = 0;
+        tercoSteps = buildTercoSteps(tercoTipo);
+        tercoStepIdx = 0;
         renderTerco();
         if (tercoPlaying) falarPassoTerco();
       };
     });
+
+    tShowAll.onchange = () => {
+      if (tShowAll.checked) {
+        renderRoteiroCompleto();
+        tRoteiro.classList.remove('hidden');
+      } else {
+        tRoteiro.classList.add('hidden');
+      }
+    };
 
     renderTerco();
   </script>
