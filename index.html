@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Verbum Vivo — Bíblia Católica Interativa - Aléssio Adrian Chiuratto</title>
+  <meta name="theme-color" content="#142640" />
+  <meta name="description" content="Verbum Vivo — Bíblia Católica Interativa com 73 livros, parábolas, genealogias, dicionário hebraico/aramaico, museu 3D, Santo Terço guiado e leitura em voz alta." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Verbum Vivo" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -116,6 +125,26 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* Opção: exibir todas as abas no celular sem rolagem lateral */
+    body.nav-all-mobile nav[aria-label="Seções principais"] {
+      overflow-x: visible;
+    }
+    body.nav-all-mobile nav[aria-label="Seções principais"] [role="tablist"] {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      min-width: 0;
+      gap: 6px;
+    }
+    body.nav-all-mobile nav[aria-label="Seções principais"] .tab-btn {
+      white-space: normal;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.2;
+      padding: 8px 6px;
+      min-height: 44px;
+      border-radius: 10px;
+    }
+
     .fade-in {
       animation: fadeIn 0.3s ease-in-out;
     }
@@ -220,11 +249,22 @@
           <p class="text-xs sm:text-sm text-gold-light font-medium">By Aléssio Adrian Chiuratto - Bíblia Católica Interativa — 73 Livros, História, Línguas Originais e Teologia</p>
         </div>
       </div>
-      <p class="text-xs sm:text-sm text-white/80 italic max-w-md md:text-right">
-        "Lâmpada para os meus pés é a tua palavra e luz para o meu caminho." — Salmo 119,105
-      </p>
+      <div class="flex flex-col items-start md:items-end gap-2">
+        <p class="text-xs sm:text-sm text-white/80 italic max-w-md md:text-right">
+          "Lâmpada para os meus pés é a tua palavra e luz para o meu caminho." — Salmo 119,105
+        </p>
+        <button id="btn-pwa-install" type="button" class="hidden min-h-[38px] px-4 py-1.5 rounded-full bg-gold text-navy font-semibold text-xs sm:text-sm hover:bg-gold-light transition items-center gap-1.5 shadow">
+          <span aria-hidden="true">📲</span> <span>Instalar App</span>
+        </button>
+      </div>
     </div>
     <nav aria-label="Seções principais" class="max-w-7xl mx-auto mt-5 overflow-x-auto no-scrollbar pb-1">
+      <div class="flex items-center justify-between gap-2 mb-2 sm:hidden">
+        <span class="text-[11px] text-gold-light/90 font-medium">Navegação das seções:</span>
+        <button id="btn-nav-all-mobile" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-gold hover:text-navy text-white text-[11px] font-semibold transition">
+          Mostrar todas as abas
+        </button>
+      </div>
       <div role="tablist" class="flex items-center gap-2 min-w-max">
         <button role="tab" data-tab="livros" aria-selected="true" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-gold text-navy transition whitespace-nowrap">📚 73 Livros</button>
         <button role="tab" data-tab="conexoes" aria-selected="false" class="tab-btn min-h-[44px] px-4 py-2.5 rounded-t-xl rounded-b-sm sm:rounded-b-none text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition whitespace-nowrap">🔗 Antigo ↔ Novo</button>
@@ -411,7 +451,7 @@
       <div class="mb-6">
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Santo Terço Guiado</h2>
         <p class="vv-muted text-sm sm:text-base max-w-3xl">
-          Inclui a <strong>Introdução</strong> (1 Creio, 1 Pai-Nosso, 3 Ave-Marias, 1 Glória ao Pai) e os <strong>5 Mistérios</strong> (cada um com Meditação, 1 Pai-Nosso, 10 Ave-Marias, 1 Glória ao Pai e 1 Jaculatório de Nossa Senhora de Fátima).
+          Inclui a <strong>Introdução</strong> (1 Creio, 1 Pai-Nosso, 3 Ave-Marias, 1 Glória ao Pai) e os <strong>5 Mistérios</strong> (cada um com Meditação, 1 Pai-Nosso, 10 Ave-Marias, 1 Glória ao Pai e 1 Jaculatório de Fátima).
         </p>
       </div>
 
@@ -1204,7 +1244,7 @@
           steps.push({ grupo: prefix, tag: `Ave-Maria (${a}/10)`, titulo: `${prefix} — ${a}ª Ave-Maria`, texto: ORACOES.aveMaria, beads: 10, activeBead: a, beadLabel: `${a}/10 Ave-Marias` });
         }
         steps.push({ grupo: prefix, tag: 'Glória (1x)', titulo: `${prefix} — Glória ao Pai`, texto: ORACOES.gloria, beads: 0, beadLabel: '1 Glória ao Pai' });
-        steps.push({ grupo: prefix, tag: 'Jaculatório (1x)', titulo: `${prefix} — Jaculatório de Nossa Senhora de Fátima`, texto: ORACOES.jaculatorio, beads: 0, beadLabel: '1 Jaculatório' });
+        steps.push({ grupo: prefix, tag: 'Jaculatório (1x)', titulo: `${prefix} — Jaculatório de Fátima`, texto: ORACOES.jaculatorio, beads: 0, beadLabel: '1 Jaculatório' });
       });
       return steps;
     };
@@ -1353,6 +1393,63 @@
     };
 
     renderTerco();
+  </script>
+  <script>
+    // Registro do Service Worker (PWA)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker não registrado:', err);
+        });
+      });
+    }
+
+    // Prompt de instalação do PWA
+    let deferredPrompt = null;
+    const btnInstall = document.getElementById('btn-pwa-install');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (btnInstall) {
+        btnInstall.classList.remove('hidden');
+        btnInstall.classList.add('inline-flex');
+      }
+    });
+    if (btnInstall) {
+      btnInstall.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        btnInstall.classList.add('hidden');
+        btnInstall.classList.remove('inline-flex');
+      });
+    }
+    window.addEventListener('appinstalled', () => {
+      if (btnInstall) {
+        btnInstall.classList.add('hidden');
+        btnInstall.classList.remove('inline-flex');
+      }
+    });
+  </script>
+  <script>
+    (function() {
+      const btn = document.getElementById('btn-nav-all-mobile');
+      if (!btn) return;
+      const STORAGE_KEY = 'vv_nav_all_mobile';
+      const applyState = (enabled) => {
+        document.body.classList.toggle('nav-all-mobile', enabled);
+        btn.setAttribute('aria-pressed', String(enabled));
+        btn.textContent = enabled ? 'Barra deslizante' : 'Mostrar todas as abas';
+      };
+      const saved = localStorage.getItem(STORAGE_KEY) === 'true';
+      applyState(saved);
+      btn.addEventListener('click', () => {
+        const next = !document.body.classList.contains('nav-all-mobile');
+        localStorage.setItem(STORAGE_KEY, String(next));
+        applyState(next);
+      });
+    })();
   </script>
 </body>
 </html>
