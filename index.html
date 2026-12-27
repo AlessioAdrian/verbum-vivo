@@ -451,7 +451,7 @@
       <div class="mb-6">
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Santo Terço Guiado</h2>
         <p class="vv-muted text-sm sm:text-base max-w-3xl">
-          Inclui a <strong>Introdução</strong> (1 Creio, 1 Pai-Nosso, 3 Ave-Marias, 1 Glória ao Pai) e os <strong>5 Mistérios</strong> (cada um com Meditação, 1 Pai-Nosso, 10 Ave-Marias, 1 Glória ao Pai e 1 Jaculatório de Nossa Senhora de Fátima).
+          Inclui a <strong>Introdução</strong> (1 Creio, 1 Pai-Nosso, 3 Ave-Marias, 1 Glória ao Pai) e os <strong>5 Mistérios</strong> (cada um com Meditação, 1 Pai-Nosso, 10 Ave-Marias, 1 Glória ao Pai e 1 Jaculatório de Fátima).
         </p>
       </div>
 
@@ -466,7 +466,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
             <label class="flex items-center gap-1.5 cursor-pointer select-none px-3 py-2 rounded-xl border vv-border">
-              <input id="terco-auto-advance" type="checkbox" checked class="accent-gold" />
+              <input id="terco-auto-advance" type="checkbox" class="accent-gold" />
               <span>Avanço automático</span>
             </label>
             <label class="flex items-center gap-1.5 cursor-pointer select-none px-3 py-2 rounded-xl border vv-border">
@@ -994,6 +994,17 @@
       return pool[0] || null;
     };
 
+    let tercoAdvanceTimer = null;
+    const cancelSpeechSafely = () => {
+      if (tercoAdvanceTimer) {
+        clearTimeout(tercoAdvanceTimer);
+        tercoAdvanceTimer = null;
+      }
+      try {
+        window.speechSynthesis?.cancel();
+      } catch (e) {}
+    };
+
     const speakText = (text, onEndCallback) => {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -1008,7 +1019,16 @@
       }
       u.pitch = pitch;
       u.volume = Number(volumeRange.value || 1);
-      if (typeof onEndCallback === 'function') u.onend = onEndCallback;
+      if (typeof onEndCallback === 'function') {
+        let finished = false;
+        const finish = (isError) => {
+          if (finished) return;
+          finished = true;
+          onEndCallback({ isError: Boolean(isError) });
+        };
+        u.onend = () => finish(false);
+        u.onerror = () => finish(true);
+      }
       window.speechSynthesis.speak(u);
     };
 
@@ -1029,7 +1049,7 @@
     document.getElementById('btn-tts-stop').onclick = () => {
       tercoPlaying = false;
       if (typeof tPlayBtn !== 'undefined') tPlayBtn.textContent = '🔊 Ouvir Terço';
-      window.speechSynthesis?.cancel();
+      cancelSpeechSafely();
     };
 
     // Abas
@@ -1244,7 +1264,7 @@
           steps.push({ grupo: prefix, tag: `Ave-Maria (${a}/10)`, titulo: `${prefix} — ${a}ª Ave-Maria`, texto: ORACOES.aveMaria, beads: 10, activeBead: a, beadLabel: `${a}/10 Ave-Marias` });
         }
         steps.push({ grupo: prefix, tag: 'Glória (1x)', titulo: `${prefix} — Glória ao Pai`, texto: ORACOES.gloria, beads: 0, beadLabel: '1 Glória ao Pai' });
-        steps.push({ grupo: prefix, tag: 'Jaculatório (1x)', titulo: `${prefix} — Jaculatório de Nossa Senhora de Fátima`, texto: ORACOES.jaculatorio, beads: 0, beadLabel: '1 Jaculatório' });
+        steps.push({ grupo: prefix, tag: 'Jaculatório (1x)', titulo: `${prefix} — Jaculatório de Fátima`, texto: ORACOES.jaculatorio, beads: 0, beadLabel: '1 Jaculatório' });
       });
       return steps;
     };
@@ -1334,19 +1354,43 @@
       if (!tRoteiro.classList.contains('hidden')) renderRoteiroCompleto();
     };
 
+    let tercoSpeechStartAt = 0;
+    let tercoErrorStreak = 0;
     const falarPassoTerco = () => {
       if (!tercoPlaying || !('speechSynthesis' in window)) return;
+      if (tercoAdvanceTimer) {
+        clearTimeout(tercoAdvanceTimer);
+        tercoAdvanceTimer = null;
+      }
       const s = tercoSteps[tercoStepIdx];
-      speakText(`${s.titulo}. ${s.texto}`, () => {
-        if (!tercoPlaying || !tAutoAdv.checked) {
+      tercoSpeechStartAt = Date.now();
+      speakText(`${s.titulo}. ${s.texto}`, (meta = {}) => {
+        const autoEnabled = Boolean(tAutoAdv && tAutoAdv.checked);
+        if (!tercoPlaying || !autoEnabled) {
           tercoPlaying = false;
           tPlayBtn.textContent = '🔊 Ouvir Terço';
           return;
         }
+        const elapsed = Date.now() - tercoSpeechStartAt;
+        if (meta.isError || elapsed < 1200) {
+          tercoErrorStreak++;
+          if (tercoErrorStreak >= 1) {
+            tercoPlaying = false;
+            tPlayBtn.textContent = '🔊 Ouvir Terço';
+            cancelSpeechSafely();
+            return;
+          }
+        } else {
+          tercoErrorStreak = 0;
+        }
         if (tercoStepIdx + 1 < tercoSteps.length) {
-          tercoStepIdx++;
-          renderTerco();
-          setTimeout(falarPassoTerco, 350);
+          tercoAdvanceTimer = setTimeout(() => {
+            tercoAdvanceTimer = null;
+            if (!tercoPlaying || !(tAutoAdv && tAutoAdv.checked)) return;
+            tercoStepIdx++;
+            renderTerco();
+            falarPassoTerco();
+          }, 900);
         } else {
           tercoPlaying = false;
           tPlayBtn.textContent = '🔊 Ouvir Terço';
@@ -1354,11 +1398,20 @@
       });
     };
 
+    if (tAutoAdv) {
+      tAutoAdv.onchange = () => {
+        if (!tAutoAdv.checked && tercoAdvanceTimer) {
+          clearTimeout(tercoAdvanceTimer);
+          tercoAdvanceTimer = null;
+        }
+      };
+    }
+
     tPlayBtn.onclick = () => {
       tercoPlaying = !tercoPlaying;
       tPlayBtn.textContent = tercoPlaying ? '⏸ Pausar' : '🔊 Ouvir Terço';
       if (tercoPlaying) falarPassoTerco();
-      else window.speechSynthesis?.cancel();
+      else cancelSpeechSafely();
     };
 
     document.getElementById('terco-next').onclick = () => {
